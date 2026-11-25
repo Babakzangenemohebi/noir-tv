@@ -1,0 +1,13 @@
+{
+ "built": "2026-11-25",
+ "channels": 673,
+ "channelsGeneratedAt": "2026-11-25T15:47:35.336Z",
+ "movies": 274,
+ "vod": 19,
+ "hlsJs": "1.7.4",
+ "leftOut": [
+  "Arte: its HLS manifests (manifest-arte.akamaized.net) answer HTTP 403 from this network, so Arte did not verify live and was left out.",
+  "Adult channels (tv-adult.json, 13 channels): excluded from the TV grid.",
+  "Any stream with a signed token URL: dropped by the playability rule."
+ ]
+}

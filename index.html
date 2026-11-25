@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نوار — تلویزیون</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">N</div>
+    <div class="name">نوار <small>تلویزیون</small></div>
+  </div>
+  <nav class="nav" id="mainNav" aria-label="بخش‌ها">
+    <button class="f" data-view="home">خانه</button>
+    <button class="f" data-view="tv">تلویزیون زنده</button>
+    <button class="f" data-view="movies">فیلم و سریال</button>
+    <button class="f" data-view="vod">تماشای رایگان</button>
+    <button class="f" data-view="favs">علاقه‌مندی‌ها</button>
+  </nav>
+  <div class="clock"><b id="clock">--:--</b> <span id="dateLine"></span></div>
+</header>
+
+<main>
+  <section class="view" id="view-home"></section>
+  <section class="view" id="view-tv"></section>
+  <section class="view" id="view-movies"></section>
+  <section class="view" id="view-vod"></section>
+  <section class="view" id="view-favs"></section>
+</main>
+
+<div class="foot">تلویزیون و فیلم‌ها از منابع عمومی پخش می‌شوند؛ علاقه‌مندی‌ها و ادامه‌ی تماشا فقط روی همین دستگاه ذخیره می‌شود. <b>↑ ↓ ← →</b> حرکت &nbsp;•&nbsp; <b>Enter</b> باز کردن &nbsp;•&nbsp; <b>Esc</b> بازگشت</div>
+
+<div class="overlay" id="detailOverlay" role="dialog" aria-label="جزئیات">
+  <div class="detail" id="detailBody"></div>
+</div>
+
+<div class="overlay player" id="playerOverlay" role="dialog" aria-label="پخش">
+  <video id="video" playsinline></video>
+  <div class="spinner" id="spinner"></div>
+  <div class="perr" id="perr">
+    <div class="big" id="perrTitle">پخش نشد</div>
+    <div class="small" id="perrText"></div>
+    <div class="pbtns">
+      <button class="f pbtn gold" id="perrRetry">تلاش دوباره</button>
+      <button class="f pbtn" id="perrNext">سرور بعدی</button>
+      <button class="f pbtn" id="perrClose">بستن</button>
+    </div>
+  </div>
+  <div class="pbar-wrap" id="pbarWrap">
+    <div class="pbar-title" id="pTitle"></div>
+    <div class="pbar-sub" id="pSub"></div>
+    <div class="pbar" id="pbar"><div id="pfill"></div></div>
+    <div class="pbtns" id="pbtns"></div>
+  </div>
+</div>
+
+<script src="vendor/hls.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
