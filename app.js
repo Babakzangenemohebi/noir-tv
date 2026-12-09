@@ -3167,12 +3167,22 @@
       jobs.push((async () => {
         try {
           const data = await ytFetchFrom(i, `/yt/player?videoId=${encodeURIComponent(video.videoId)}`, { timeoutMs: 25000 });
-          if (!data.hlsManifestUrl) throw new Error('no hls manifest');
+          if (!data.hlsManifestUrl) {
+            // The relay answers player failures as 200 + {error, reason}
+            // (a 5xx from the origin is replaced by Cloudflare's generic
+            // HTML 502 page on the Node relays, so the reason rides on
+            // 200). Keep it for the Persian message instead of the
+            // generic 'no hls manifest' below.
+            if (data && data.error) state.ytLastPlayerError = String(data.reason || data.error);
+            throw new Error('no hls manifest');
+          }
           return { data, relayIdx: i };
         } catch (e) {
-          // Keep the relay's own error (it carries the JSON reason,
-          // e.g. {"error":"video not playable","reason":"..."}).
-          state.ytLastPlayerError = String((e && e.message) || e);
+          // Keep the relay's own reason (recorded above) instead of the
+          // generic 'no hls manifest' — but a network/HTTP failure has
+          // no reason of its own, so record that message instead.
+          const msg = String((e && e.message) || e);
+          if (msg !== 'no hls manifest') state.ytLastPlayerError = msg;
           throw e;
         }
       })());
