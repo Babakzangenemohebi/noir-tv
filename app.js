@@ -4947,13 +4947,25 @@
     placeholder.hidden = true;
     host.innerHTML = '';
 
-    // CRITICAL ThugTV rule: NEVER sandbox, block, cover, or hide the iframe
+    // CRITICAL ThugTV rule: NEVER sandbox, block, cover, or hide the
+    // ThugTV iframe — it refuses to play when sandboxed. FrameX is
+    // different: it recently started opening a new ad tab on play and
+    // on EVERY click inside the player. Sandboxing ONLY the FrameX
+    // iframe stops that without touching the video itself: scripts
+    // still run and the player keeps its own origin (cookies/storage),
+    // but window.open / target=_blank popups and top-page navigation
+    // are blocked — the ads simply have nowhere to open. If FrameX
+    // ever refuses to play sandboxed, remove the sandbox line below
+    // (one-line revert) — the source itself stays enabled either way.
     const iframe = document.createElement('iframe');
     iframe.src = url;
     iframe.title = getMediaTitle(state.detailItem);
     iframe.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
     iframe.setAttribute('allowfullscreen', '');
     iframe.setAttribute('referrerpolicy', 'origin');
+    if (state.detailSource === 'framex') {
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-presentation');
+    }
     host.appendChild(iframe);
 
     state.detailEmbedActive = true;
