@@ -19,6 +19,7 @@
     workingSrc: 'noirtv:workingSrc',
     ytAuth: 'noirtv:ytAuth',
     ytRelay: 'noirtv:ytRelay', // YouTube relay pick: -1 = auto race, else relay index
+    ytLastRelay: 'noirtv:ytLastRelay', // last relay that delivered a YouTube fragment { idx, at }
   };
 
   const CAT_LABELS = {
@@ -160,6 +161,7 @@
     ytRelaySel: -1, // YouTube relay pick: -1 = auto race, else pinned relay index
     ytRelayTest: null, // last relay test results [{ idx, searchMs, searchOk, playMs, playOk }] | null
     ytLoadGen: 0, // guards overlapping YouTube player loads (relay switch / quick re-open)
+    ytRetryStop: false, // user tapped «توقف» during a YouTube retry loop
 
     // User persisted sets
     favChannels: new Set(),
@@ -1960,6 +1962,30 @@
     writeStorage(STORAGE_KEYS.ytRelay, idx);
   }
 
+  /* Sticky last-working relay: the relay that last delivered a YouTube
+     fragment. A relay can be fast at the manifest and still stall at
+     segments (measured 2026-12-08: Enzonic manifest ~15s, first
+     segment ~31s), so the proven segment-deliverer is worth
+     preferring over the first relay to answer a race. Only trusted
+     while recent (10 min) — a stale relay is no better than a race.
+     Never overrides a relay the user pinned. */
+  const YT_LAST_RELAY_MAX_AGE_MS = 10 * 60 * 1000;
+  function ytLastWorkingRelay() {
+    try {
+      const rec = readStorage(STORAGE_KEYS.ytLastRelay, null);
+      if (!rec || !Number.isInteger(rec.idx)) return -1;
+      if (rec.idx < 0 || rec.idx >= ytRelays().length) return -1;
+      if (typeof rec.at !== 'number' || Date.now() - rec.at > YT_LAST_RELAY_MAX_AGE_MS) return -1;
+      return rec.idx;
+    } catch (_) {
+      return -1;
+    }
+  }
+  function ytNoteWorkingRelay(idx) {
+    if (!Number.isInteger(idx) || idx < 0 || idx >= ytRelays().length) return;
+    writeStorage(STORAGE_KEYS.ytLastRelay, { idx, at: Date.now() });
+  }
+
   /* Label on the player's relay button. */
   function ytRelayBtnLabel() {
     const sel = ytSelectedRelay();
@@ -3047,6 +3073,15 @@
   function setYtPlayerKind(kind) {
     if (state.playerMode !== 'yt' || !state.playerItem) return;
     if (kind === state.ytPlayerKind) return;
+    // The direct probe decides whether the embed can work at all:
+    // when it says youtube.com is unreachable, mounting the iframe
+    // only shows a blank frame. Say so instead of mounting a doomed
+    // embed — and keep the relay playback that is already running.
+    // When the probe never ran (null) the embed is still worth trying.
+    if (kind === 'embed' && state.ytDirect && state.ytDirect.ok === false) {
+      showToast('یوتیوب مستقیم در دسترس نیست — فقط پخش با رله');
+      return;
+    }
     state.ytPlayerKind = kind;
     if (kind === 'embed') mountYtEmbed(state.playerItem);
     else {
@@ -3094,6 +3129,13 @@
     ytHideError();
     hideYtBigPlay();
     updateYtModeBtn();
+    // Make sure the direct-YouTube probe has run, so the «پلیر یوتیوب»
+    // button knows whether the embed can work (on a deep link the
+    // YouTube section — which runs the probe — was never visited).
+    if (!state.ytDirect && !ytDirectProbeInFlight) {
+      ytDirectProbeInFlight = true;
+      probeYtDirect().finally(() => { ytDirectProbeInFlight = false; });
+    }
     if (state.ytPlayerKind === 'embed') {
       mountYtEmbed(video);
       return;
@@ -3112,7 +3154,16 @@
     const jobs = [];
     const from = pinned >= 0 ? pinned : startRelayIdx;
     const to = pinned >= 0 ? pinned + 1 : relays.length;
-    for (let i = from; i < to; i++) {
+    // Try the last-known-good relay first: Promise.any returns the
+    // first success, so job order only breaks exact ties — but the
+    // sticky relay is the proven segment-deliverer, and it costs
+    // nothing to list it first. The others still race in parallel
+    // as fallback. A pinned relay overrides the sticky one.
+    const sticky = pinned >= 0 ? -1 : ytLastWorkingRelay();
+    const order = [];
+    if (sticky >= from && sticky < to) order.push(sticky);
+    for (let i = from; i < to; i++) if (i !== sticky) order.push(i);
+    for (const i of order) {
       jobs.push((async () => {
         const data = await ytFetchFrom(i, `/yt/player?videoId=${encodeURIComponent(video.videoId)}`, { timeoutMs: 25000 });
         if (!data.hlsManifestUrl) throw new Error('no hls manifest');
@@ -3126,17 +3177,45 @@
     }
   }
 
+  /* «توقف» button shown while a YouTube retry loop is running: it
+     cancels the loop and shows the normal failure message, so Babak
+     is never stuck watching a spinner with no way out. */
+  function setYtStopBtn(visible) {
+    const btn = document.getElementById('player-stop-btn');
+    if (btn) btn.hidden = !visible;
+  }
+  function stopYtRetries() {
+    if (state.playerMode !== 'yt') return;
+    state.ytRetryStop = true;
+    state.ytLoadGen++; // cancel the in-flight load (the loop bails on the gen check)
+    destroyHlsInstance();
+    const vEl = document.getElementById('noir-video');
+    vEl.pause();
+    vEl.removeAttribute('src');
+    vEl.load();
+    setYtStopBtn(false);
+    setPlayerStatus(false, 'تلاش برای پخش متوقف شد.', true, false);
+  }
+
   async function loadYtPlayer(video, startRelayIdx) {
     // Generation guard: a newer load (relay switch, quick re-open)
     // makes the in-flight loop bail out instead of hijacking it.
     const gen = ++state.ytLoadGen;
+    state.ytRetryStop = false;
     // The manifest fetch from a relay is flaky (googlevideo is slow
-    // from datacenter IPs: 10-30s, sometimes never), so a manifest
-    // that never loads is retried with a FRESH one — up to 3 rounds.
-    for (let round = 0; round < 3; round++) {
-      if (state.playerMode !== 'yt' || gen !== state.ytLoadGen) return;
+    // from datacenter IPs: 10-30s, sometimes never), and each attempt
+    // is a fresh draw — Babak saw more videos play on a later try
+    // than on the first. So a manifest that never loads is retried
+    // with a FRESH one, up to 6 rounds, stopping at the first
+    // fragment. 6 is the cap: a video that is blocked (age/region
+    // restriction, removed) never plays no matter the retries, and
+    // every round burns relay quota (Cloudflare free: 100k req/day).
+    setYtStopBtn(true);
+    for (let round = 0; round < 6; round++) {
+      if (state.playerMode !== 'yt' || gen !== state.ytLoadGen || state.ytRetryStop) { setYtStopBtn(false); return; }
+      if (round > 0) setPlayerStatus(true, `در حال تلاش دوباره… تلاش ${toFaDigits(round + 1)} از ۶`, false, false);
       const picked = await raceYtPlayer(video, startRelayIdx);
-      if (state.playerMode !== 'yt' || gen !== state.ytLoadGen) return;
+      if (state.playerMode !== 'yt' || gen !== state.ytLoadGen || state.ytRetryStop) { setYtStopBtn(false); return; }
       if (!picked) break;
       const { data, relayIdx } = picked;
       state.ytPlayerRelay = relayIdx;
@@ -3146,12 +3225,13 @@
         `${state.playerItem.channel || 'یوتیوب'} • رله ${toFaDigits(relayIdx + 1)}`;
       state.ytPlayerManifest = data.hlsManifestUrl;
       const ok = await loadYtHls(data.hlsManifestUrl, relayIdx);
-      if (gen !== state.ytLoadGen) return;
-      if (ok) return;
-      if (state.playerMode !== 'yt') return;
-      setPlayerStatus(true, 'منیفست جواب نداد — تلاش با لینک تازه...', false, false);
+      if (gen !== state.ytLoadGen || state.ytRetryStop) { setYtStopBtn(false); return; }
+      if (ok) { setYtStopBtn(false); return; }
+      if (state.playerMode !== 'yt') { setYtStopBtn(false); return; }
+      if (round < 5) setPlayerStatus(true, `رلهٔ ${ytRelayLabel(relayIdx)} جواب نداد — در حال تلاش دوباره… تلاش ${toFaDigits(round + 2)} از ۶`, false, false);
     }
-    if (state.playerMode !== 'yt') return;
+    setYtStopBtn(false);
+    if (state.playerMode !== 'yt' || state.ytRetryStop) return;
     const pinned = ytSelectedRelay();
     setPlayerStatus(false, pinned >= 0
       ? `پخش این ویدیو ممکن نشد — رلهٔ ${ytRelayLabel(pinned)} جواب نداد. رلهٔ دیگری انتخاب کنید یا به «خودکار» برگردید.`
@@ -3209,8 +3289,28 @@
     if (pinned >= 0) {
       ytRelays().forEach((_, i) => { if (i !== pinned) raceExclude.add(i); });
     }
-    const raced = await raceRelaysFor(manifestUrl, 40000, raceExclude);
-    if (state.playerMode !== 'yt' || !state.playerItem) return false;
+    // Prefer the relay that last delivered a fragment: it is proven
+    // at segments, while the manifest race can pick a relay that is
+    // fast at the manifest but stalls at segments. Try it alone
+    // first (20s — a healthy manifest fetch takes 11-15s); if it
+    // does not answer, fall through to the full race below.
+    let raced = null;
+    const sticky = pinned >= 0 ? -1 : ytLastWorkingRelay();
+    if (sticky >= 0 && !raceExclude.has(sticky)) {
+      const stickyUrl = relayUrlFor(manifestUrl, sticky);
+      if (stickyUrl) {
+        try {
+          const sres = await fetch(stickyUrl, { signal: AbortSignal.timeout(20000) });
+          if (sres.ok) {
+            const stext = await sres.text();
+            if (stext.trimStart().startsWith('#EXTM3U')) raced = { idx: sticky, url: stickyUrl };
+          }
+        } catch (_) { /* fall through to the race */ }
+      }
+    }
+    if (state.playerMode !== 'yt' || !state.playerItem || state.ytRetryStop) return false;
+    if (!raced) raced = await raceRelaysFor(manifestUrl, 40000, raceExclude);
+    if (state.playerMode !== 'yt' || !state.playerItem || state.ytRetryStop) return false;
     let useRelayIdx = relayIdx;
     let usePlayUrl = relayUrlFor(manifestUrl, relayIdx);
     if (raced) {
@@ -3249,7 +3349,7 @@
         }
       }
     } catch (_) { /* cold level loads still work */ }
-    if (state.playerMode !== 'yt' || !state.playerItem) return false;
+    if (state.playerMode !== 'yt' || !state.playerItem || state.ytRetryStop) return false;
 
     let settled = false;
     let resolveDone;
@@ -3274,7 +3374,7 @@
     };
 
     const tryNextRelay = () => {
-      if (state.playerMode !== 'yt' || !state.playerItem) { done(false); return; }
+      if (state.playerMode !== 'yt' || !state.playerItem || state.ytRetryStop) { done(false); return; }
       // Pinned relay: no fallback to another relay — the user chose
       // this one; failing loudly beats silently switching.
       if (ytSelectedRelay() >= 0) {
@@ -3282,7 +3382,13 @@
         done(false);
         return;
       }
-      const next = ytRelays().findIndex((_, i) => !triedSet.has(i));
+      // Prefer the relay that last delivered a fragment — it is the
+      // proven segment-deliverer; the lowest untried index may be a
+      // relay that is fast at manifests but stalls at segments.
+      const stickyNext = ytLastWorkingRelay();
+      const next = stickyNext >= 0 && !triedSet.has(stickyNext)
+        ? stickyNext
+        : ytRelays().findIndex((_, i) => !triedSet.has(i));
       if (next !== -1) {
         showToast('این رله جواب نداد — تلاش با رلهٔ بعدی...');
         armWatchdog(240000);
@@ -3294,7 +3400,7 @@
     };
 
     const HlsLib = await ensureLocalHlsJs();
-    if (state.playerMode !== 'yt' || !state.playerItem) { done(false); return donePromise; }
+    if (state.playerMode !== 'yt' || !state.playerItem || state.ytRetryStop) { done(false); return donePromise; }
 
     if (HlsLib && HlsLib.isSupported()) {
       const hls = new HlsLib({
@@ -3323,10 +3429,17 @@
       // Playback has only really started once the first fragment
       // loads — resolving here (not on MANIFEST_PARSED) keeps the
       // relay-switch and fresh-manifest retries working for level
-      // and fragment failures too.
-      hls.on(HlsLib.Events.FRAG_LOADED, () => done(true));
+      // and fragment failures too. The relay that delivered it is
+      // remembered so the next video prefers it (sticky relay).
+      let notedWorking = false;
+      hls.on(HlsLib.Events.FRAG_LOADED, () => {
+        if (state.ytRetryStop) return;
+        if (!notedWorking) { notedWorking = true; ytNoteWorkingRelay(useRelayIdx); }
+        done(true);
+      });
       hls.on(HlsLib.Events.ERROR, (_, data) => {
         if (data && data.fatal) {
+          if (state.ytRetryStop) { done(false); return; }
           destroyHlsInstance();
           tryNextRelay();
         }
@@ -3335,6 +3448,8 @@
       video.src = usePlayUrl;
       video.onerror = () => tryNextRelay();
       video.onloadedmetadata = () => {
+        if (state.ytRetryStop) { done(false); return; }
+        ytNoteWorkingRelay(useRelayIdx);
         setPlayerStatus(false, '', false, false);
         video.play().catch(() => {});
         done(true);
@@ -5450,6 +5565,8 @@
   }
 
   function closeVideoPlayer() {
+    state.ytRetryStop = false;
+    setYtStopBtn(false);
     destroyHlsInstance();
     closePlayerMenu();
     document.getElementById('ctrl-quality').hidden = true;
@@ -5715,6 +5832,14 @@
       openPlayerMenu('relay');
     });
 
+    // YouTube player switch: relay HLS ⇄ YouTube's own player.
+    // (This handler was missing in ?v=20261209c, so the button did
+    // nothing when tapped — the embed was never actually reached.)
+    document.getElementById('ctrl-yt-mode').addEventListener('click', () => {
+      if (state.playerMode !== 'yt' || !state.playerItem) return;
+      setYtPlayerKind(state.ytPlayerKind === 'embed' ? 'hls' : 'embed');
+    });
+
     document.getElementById('ctrl-quality').addEventListener('click', () => {
       if (state.playerMode !== 'tv' || !state.playerHls) return;
       openPlayerMenu('quality');
@@ -5761,6 +5886,7 @@
       else if (state.playerMode === 'vod' && state.playerItem) openVodPlayer(state.playerItem);
       else if (state.playerMode === 'yt' && state.playerItem) openYtPlayer(state.playerItem);
     });
+    document.getElementById('player-stop-btn').addEventListener('click', stopYtRetries);
     document.getElementById('player-next-src-err-btn').addEventListener('click', () => {
       if (state.playerMode === 'tv' && state.playerItem) {
         const list = state.playerTryList.length
