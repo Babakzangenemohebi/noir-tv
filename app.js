@@ -154,6 +154,9 @@
     ytAuth: null, // { accessToken, refreshToken, expiresAt, channelTitle }
     ytPlayerRelay: 0, // relay index that answered the last player call
     ytPlayerManifest: '',
+    ytPlayerKind: 'hls', // YouTube player mode: 'hls' (relay) | 'embed' (YouTube's own player)
+    ytDirect: null, // direct youtube.com reachability { ok, ms } | null (not probed yet)
+    ytLastError: '', // last readable YouTube player error (shown in the player)
     ytRelaySel: -1, // YouTube relay pick: -1 = auto race, else pinned relay index
     ytRelayTest: null, // last relay test results [{ idx, searchMs, searchOk, playMs, playOk }] | null
     ytLoadGen: 0, // guards overlapping YouTube player loads (relay switch / quick re-open)
@@ -2517,7 +2520,30 @@
     const renderRelayResults = () => {
       const results = state.ytRelayTest;
       resultsBox.innerHTML = '';
-      if (!results || !results.length) return;
+      // Direct youtube.com reachability — decides whether the YouTube
+      // embed player can work on this network at all.
+      const directRow = document.createElement('div');
+      directRow.className = 'yt-relay-row';
+      const directName = document.createElement('span');
+      directName.className = 'yt-relay-name';
+      directName.textContent = 'دسترسی مستقیم به یوتیوب';
+      directRow.appendChild(directName);
+      const directStatus = document.createElement('span');
+      directStatus.className = 'yt-relay-status';
+      const d = state.ytDirect;
+      directStatus.textContent = !d ? 'در حال بررسی...'
+        : d.ok
+          ? `✅ در دسترس${d.ms != null ? ` (${toFaDigits((d.ms / 1000).toFixed(1))} ثانیه)` : ''} — پلیر یوتیوب می‌تواند کار کند`
+          : '❌ در دسترس نیست — پلیر یوتیوب کار نمی‌کند، فقط پخش با رله';
+      directRow.appendChild(directStatus);
+      resultsBox.appendChild(directRow);
+      if (!results || !results.length) {
+        const note0 = document.createElement('div');
+        note0.className = 'yt-relay-note';
+        note0.textContent = 'تست از همین دستگاه انجام می‌شود؛ نتیجه وضعیت همین لحظهٔ شبکهٔ شماست و ممکن است چند دقیقهٔ دیگر عوض شود.';
+        resultsBox.appendChild(note0);
+        return;
+      }
       const fmtMs = (ms) => (ms == null ? '' : ` ${toFaDigits((ms / 1000).toFixed(1))} ثانیه`);
       results.forEach((r) => {
         const row = document.createElement('div');
@@ -2566,6 +2592,7 @@
     testBtn.addEventListener('click', () => {
       testBtn.disabled = true;
       testBtn.textContent = 'در حال تست...';
+      probeYtDirect().then(() => { if (state.route === 'youtube') renderRelayResults(); });
       testYtRelays(() => renderRelayResults()).finally(() => {
         testBtn.disabled = false;
         testBtn.textContent = 'تست رله‌ها';
@@ -2575,6 +2602,14 @@
     container.appendChild(relayBar);
     container.appendChild(resultsBox);
     renderRelayResults();
+    // Direct-reachability probe, once per section visit.
+    if (!state.ytDirect && !ytDirectProbeInFlight) {
+      ytDirectProbeInFlight = true;
+      probeYtDirect().finally(() => {
+        ytDirectProbeInFlight = false;
+        if (state.route === 'youtube') renderRelayResults();
+      });
+    }
 
     // Tabs: search | personal feed
     const tabsBar = document.createElement('div');
@@ -2778,6 +2813,28 @@
      hangs. */
   const YT_TEST_VIDEO_ID = 'dQw4w9WgXcQ'; // stable, public, has an HLS manifest
   let ytRelayTestRun = 0; // guards against overlapping test runs
+  let ytDirectProbeInFlight = false; // guards the direct-YouTube probe
+
+  // Direct youtube.com reachability, from THIS browser: a no-cors
+  // fetch resolves (opaque) when the network path to youtube.com
+  // works at all, and rejects when it is filtered/unreachable. This
+  // decides whether the YouTube embed player can work on this
+  // network — the relay test cannot answer that question.
+  async function probeYtDirect() {
+    state.ytDirect = null;
+    const t0 = performance.now();
+    try {
+      await fetch('https://www.youtube.com/favicon.ico', {
+        mode: 'no-cors',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      });
+      state.ytDirect = { ok: true, ms: Math.round(performance.now() - t0) };
+    } catch (_) {
+      state.ytDirect = { ok: false, ms: null };
+    }
+    return state.ytDirect;
+  }
 
   // Lowest-bandwidth avc1 variant of a master manifest, as an absolute
   // URL the browser can fetch (resolved against the manifest's own URL).
@@ -2890,6 +2947,115 @@
     await Promise.allSettled(relays.map((_, i) => probeRelay(i)));
   }
 
+  // ---- YouTube player error surfacing + embed player ----
+  // hls.js errors and video-element errors used to die silently (a
+  // toast at most, or nothing at all) — that is why nobody could say
+  // WHY playback stalls while the relay test passes. The last error
+  // is now shown as readable Persian text in the player, with the
+  // host that failed (relay vs googlevideo), so it can be reported.
+  function ytErrorHost(url) {
+    if (!url || typeof url !== 'string') return '';
+    try {
+      const u = new URL(url, window.location.href);
+      if (url.includes('/hls?url=')) return `رلهٔ ${u.host}`;
+      return u.host;
+    } catch (_) { return ''; }
+  }
+  function ytShowError(msg) {
+    state.ytLastError = msg;
+    const el = document.getElementById('player-error-line');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function ytHideError() {
+    state.ytLastError = '';
+    const el = document.getElementById('player-error-line');
+    if (el) el.hidden = true;
+  }
+  function showYtBigPlay(msg) {
+    const btn = document.getElementById('player-bigplay');
+    if (!btn) return;
+    btn.hidden = false;
+    if (msg) ytShowError(msg);
+  }
+  function hideYtBigPlay() {
+    const btn = document.getElementById('player-bigplay');
+    if (btn) btn.hidden = true;
+  }
+  // Play after the manifest arrives. On TV browsers the tap that
+  // opened the player is long gone by then (10-60s of relay racing),
+  // so unmuted play() is often rejected — and the old code swallowed
+  // the rejection, leaving a paused video with no message while the
+  // first fragment had already loaded. A rejection now shows a big
+  // play button: one real tap starts playback.
+  function tryYtPlay(video) {
+    let p = null;
+    try { p = video.play(); } catch (_) { p = null; }
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        showYtBigPlay('پخش خودکار مسدود شد — دکمهٔ پخش را بزنید');
+      });
+    }
+  }
+
+  // YouTube's own player (iframe embed): bypasses the whole
+  // relay/manifest/hls.js chain. It only works when this network can
+  // reach youtube.com directly — see the direct probe in the YouTube
+  // section («دسترسی مستقیم به یوتیوب»).
+  function ytEmbedUrl(videoId) {
+    return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`;
+  }
+  function updateYtModeBtn() {
+    const btn = document.getElementById('ctrl-yt-mode');
+    if (!btn) return;
+    btn.hidden = state.playerMode !== 'yt';
+    btn.textContent = state.ytPlayerKind === 'embed' ? 'پخش با رله' : 'پلیر یوتیوب';
+  }
+  function unmountYtEmbed() {
+    const host = document.getElementById('yt-embed-host');
+    const frame = document.getElementById('yt-embed-frame');
+    if (frame) frame.removeAttribute('src');
+    if (host) host.hidden = true;
+    const stage = document.getElementById('player-stage');
+    if (stage) stage.classList.remove('is-embed');
+  }
+  function mountYtEmbed(video) {
+    destroyHlsInstance();
+    state.ytLoadGen++; // cancel any in-flight HLS load
+    const vEl = document.getElementById('noir-video');
+    vEl.pause();
+    vEl.removeAttribute('src');
+    vEl.load();
+    setPlayerStatus(false, '', false, false);
+    hideYtBigPlay();
+    ytHideError();
+    const frame = document.getElementById('yt-embed-frame');
+    const host = document.getElementById('yt-embed-host');
+    frame.src = ytEmbedUrl(video.videoId);
+    host.hidden = false;
+    document.getElementById('player-stage').classList.add('is-embed');
+    document.getElementById('player-title').textContent = video.title || 'ویدیوی یوتیوب';
+    document.getElementById('player-subtitle').textContent = `${video.channel || 'یوتیوب'} • پلیر یوتیوب`;
+    document.getElementById('ctrl-relay').hidden = true;
+    document.getElementById('ctrl-quality').hidden = true;
+    document.getElementById('ctrl-speed').hidden = true;
+    document.getElementById('player-progress-wrap').hidden = true;
+    updateYtModeBtn();
+    showPlayerControls();
+  }
+  function setYtPlayerKind(kind) {
+    if (state.playerMode !== 'yt' || !state.playerItem) return;
+    if (kind === state.ytPlayerKind) return;
+    state.ytPlayerKind = kind;
+    if (kind === 'embed') mountYtEmbed(state.playerItem);
+    else {
+      unmountYtEmbed();
+      updateYtModeBtn();
+      openYtPlayer(state.playerItem);
+    }
+  }
+
   async function openYtPlayer(video) {
     state.playerMode = 'yt';
     state.playerItem = video;
@@ -2924,6 +3090,14 @@
     vEl.pause();
     vEl.removeAttribute('src');
     vEl.load();
+
+    ytHideError();
+    hideYtBigPlay();
+    updateYtModeBtn();
+    if (state.ytPlayerKind === 'embed') {
+      mountYtEmbed(video);
+      return;
+    }
 
     setPlayerStatus(true, 'در حال گرفتن لینک پخش از طریق رله...', false, false);
     showPlayerControls();
@@ -3080,13 +3254,24 @@
     let settled = false;
     let resolveDone;
     const donePromise = new Promise((resolve) => { resolveDone = resolve; });
+    // Safety net: never leave the caller waiting forever on a silent
+    // stall. It is armed AFTER the manifest race + playlist warm-up
+    // (those already take up to ~70s) and re-armed on every relay
+    // retry — the old single 120s timer, armed at entry, could fire
+    // before the 3rd relay was ever tried (two 60s level timeouts =
+    // 120s), so the round restarted from scratch and the last relay
+    // never got its turn in one round.
+    let watchdog = null;
+    const armWatchdog = (ms) => {
+      clearTimeout(watchdog);
+      watchdog = setTimeout(() => done(false), ms);
+    };
     const done = (ok) => {
       if (settled) return;
       settled = true;
+      clearTimeout(watchdog);
       resolveDone(ok);
     };
-    // Safety net: never leave the caller waiting forever on a silent stall.
-    setTimeout(() => done(false), 120000);
 
     const tryNextRelay = () => {
       if (state.playerMode !== 'yt' || !state.playerItem) { done(false); return; }
@@ -3100,6 +3285,7 @@
       const next = ytRelays().findIndex((_, i) => !triedSet.has(i));
       if (next !== -1) {
         showToast('این رله جواب نداد — تلاش با رلهٔ بعدی...');
+        armWatchdog(240000);
         loadYtHls(manifestUrl, next, triedSet).then((ok) => done(ok));
       } else {
         setPlayerStatus(false, 'پخش این ویدیو ممکن نشد. دوباره امتحان کنید.', true, false);

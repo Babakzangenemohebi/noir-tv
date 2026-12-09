@@ -1746,6 +1746,67 @@ a {
   justify-content: center;
 }
 
+/* YouTube embed player (YouTube's own player, no relay/HLS) */
+.yt-embed-host {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #000;
+}
+.yt-embed-host iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.player-stage.is-embed .player-video,
+.player-stage.is-embed .player-controls,
+.player-stage.is-embed .player-status-overlay,
+.player-stage.is-embed #player-bigplay,
+.player-stage.is-embed .player-error-line {
+  display: none;
+}
+
+/* Big tap-to-play button: shown when the TV browser blocks autoplay
+   (the tap that opened the player is long gone by the time the
+   manifest arrives through the relays). */
+.player-bigplay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: rgba(20, 20, 28, 0.85);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.player-bigplay:hover {
+  background: rgba(20, 20, 28, 0.95);
+}
+
+/* Last readable player error (hls.js / video element), Persian. */
+.player-error-line {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 108px;
+  z-index: 5;
+  background: rgba(20, 20, 28, 0.88);
+  border: 1px solid rgba(255, 90, 90, 0.55);
+  color: #ffb3b3;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .player-controls {
   position: absolute;
   bottom: 0;
