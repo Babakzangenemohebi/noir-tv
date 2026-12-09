@@ -82,7 +82,7 @@ window.NAVAR_STREAM_SOURCES = {
  * the browser never fetches the filtered host directly. The same three
  * relays also expose GET|POST /fetch?url=<target> (added 2026-12-09,
  * 18 Azar) — a generic JSON/API proxy for the detail modal's
- * «دانلود مستقیم» catalogues (Filmju / Donya / Next Movie / 9movie
+ * «پخش مستقیم» catalogues (Filmju / Donya / Next Movie
  * only, strict host allow-list; Filmju is http-only, so it only ever
  * goes through /fetch, never direct).
  */

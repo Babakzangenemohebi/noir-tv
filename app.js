@@ -168,6 +168,10 @@
     // Detail modal state
     detailItem: null,
     detailSource: 'framex',
+    detailDirectFiles: [], // playable direct files for the current movie
+    detailDirectSeasons: [], // merged direct series tree for the current series
+    detailDirectFile: null, // the direct file currently playing
+    detailHls: null, // hls.js instance for the detail <video>
     detailSeason: 1,
     detailEpisode: 1,
     detailSeasonsData: null,
@@ -3515,6 +3519,10 @@
 
     // Reset embed host
     clearDetailEmbed();
+    state.directFiles = [];
+    state.directSeasons = [];
+    state.directFile = null;
+    renderDirectSources();
     updateDetailSourceUI();
 
     modal.hidden = false;
@@ -3536,7 +3544,7 @@
 
     // Fetch fresh synopsis / seasons from live API if online
     enrichDetailFromLiveApi(fullItem);
-    loadDetailDownloads(fullItem);
+    loadDetailDirect(fullItem);
   }
 
   async function enrichDetailFromLiveApi(item) {
@@ -3559,8 +3567,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     DIRECT DOWNLOAD LINKS («دانلود مستقیم») — added 2026-12-09 (18 Azar)
-     Four catalogue sources (the same four the mini app uses, see
+     DIRECT PLAYBACK SOURCES («پخش مستقیم») — added 2026-12-09 (18 Azar),
+     download section converted to in-player playback 2026-12-09.
+     Three catalogue sources (the same three the mini app uses, see
      tgcloud/endpoints/media.js — the matching rules here mirror it):
        Filmju (filmju) — POST, no key; http-only + no CORS, so it ONLY
          goes through the relays' /fetch route (never direct).
@@ -3570,15 +3579,15 @@
          stored), direct fetch with relay fallback. Its search answers
          with a junk fallback when a title is absent, so a hit is only
          trusted with the same title + year guard as the other sources.
-       9movie (nine) — WordPress REST, catalogue ONLY: playback needs
-         the reader's own paid account, so matches are shown as site
-         links marked as needing a subscription, never as files.
-     These are download/open links (mp4/mkv) — NOT in-player servers:
-     the FrameX/ThugTV player logic above is untouched. A source that
-     fails or finds nothing renders nothing; when no source finds
-     anything the whole section hides (quiet failure, like the rest
-     of the site). Filmju links are signed and expire within about a
-     day, so they are fetched on demand and cached only 30 minutes.
+     Their files play in the modal's own <video> as extra servers next
+     to FrameX / ThugTV: mp4 plays natively, HLS goes through hls.js
+     (manifest via a relay's /fetch, for CORS), mkv is tried natively
+     only when the browser claims it can play it, otherwise the file
+     opens in a new tab. A source that fails or finds nothing adds no
+     button; when no source finds anything nothing is shown (quiet
+     failure, like the rest of the site). Filmju links are signed and
+     expire within about a day, so they are fetched on demand and
+     cached only 30 minutes.
      ------------------------------------------------------------------------ */
   const DL_TTL_MS = 30 * 60 * 1000;
   const DL_SOURCE_TIMEOUT_MS = 25000;
@@ -3590,8 +3599,7 @@
     'body=1024x720&font_size=Fdkcdosd54ds12sdiicdsj74212E&apname=Fj&user_name=&token=&langueg=fa';
   const DY_BASE = 'https://donya-api.top';
   const NM_BASE = 'https://mihan-cdn.com/api/';
-  const NV_BASE = 'https://9movie.info/wp-json/wp/v2';
-  const DL_LABELS = { filmju: 'فیلمجو', donya: 'دنیای سریال', nextmovie: 'نکست‌مووی', nine: 'ناین‌مووی' };
+  const DL_LABELS = { filmju: 'فیلمجو', donya: 'دنیای سریال', nextmovie: 'نکست‌مووی' };
 
   /* Normalise a title for matching: lower-case, Persian/Arabic digits
      unified, everything but letters/digits dropped. «جان ویک ۴» is
@@ -3869,7 +3877,7 @@
     return Promise.any(jobs);
   }
 
-  /* Direct browser fetch first (Donya / Next Movie / 9movie all answer
+  /* Direct browser fetch first (Donya / Next Movie both answer
      CORS), the relay race as fallback when the direct call fails. */
   async function dlDirectOrRelay(url, opts = {}) {
     try {
@@ -4265,223 +4273,116 @@
     return { key: 'nextmovie', ok: false, found: false };
   }
 
-  /* ---------------- 9movie (catalogue only) ---------------- */
+  /* ---------------- Direct playback sources ---------------- */
 
-  function nvEntities(s) {
-    return String(s || '')
-      .replace(/&#(\d+);/g, (_, n) => {
-        try { return String.fromCodePoint(Number(n)); } catch { return ''; }
-      })
-      .replace(/&#x([0-9a-fA-F]+);/g, (_, n) => {
-        try { return String.fromCodePoint(parseInt(n, 16)); } catch { return ''; }
-      })
-      .replace(/&nbsp;/g, ' ')
-      .replace(/&quot;/g, '"')
-      .replace(/&apos;/g, "'")
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&amp;/g, '&')
-      .replace(/\s+/g, ' ')
-      .trim();
+  /* The playable direct files for the current movie, or for the
+     currently selected episode of a series. The merged tree's
+     seasons are named «فصل ۱» — dlNorm unifies the digits, so the
+     current season is found by its number; an episode is found by
+     its normalised key, which for numbered episodes is the number. */
+  function currentDirectFiles() {
+    if (!state.detailItem) return [];
+    if (getMediaType(state.detailItem) === 'tv') {
+      const season = (state.directSeasons || []).find(
+        (s) => dlNorm(s.name) === dlNorm(`فصل ${state.detailSeason}`)
+      );
+      if (!season) return [];
+      const ep = (season.episodes || []).find((e) => dlEpKey(e.name) === String(state.detailEpisode));
+      return ep ? ep.files || [] : [];
+    }
+    return state.directFiles || [];
   }
 
-  async function nvSearch(query) {
-    const j = await dlDirectOrRelay(
-      NV_BASE + '/movies?search=' + encodeURIComponent(query) + '&per_page=10&_fields=id,title,slug,link'
-    );
-    const arr = Array.isArray(j) ? j : [];
-    return arr
-      .map((it) => {
-        const ym = /-(\d{4})$/.exec(String(it?.slug || ''));
-        return {
-          id: String(it?.id || ''),
-          title: nvEntities(it?.title?.rendered || ''),
-          year: ym ? Number(ym[1]) : 0,
-          site: String(it?.link || ''),
-        };
-      })
-      .filter((h) => h.id && h.title);
+  /* Best file for the new episode when the season/episode changes
+     while a direct file is playing: the same source (and quality)
+     if it carries this episode, else the first file of the episode. */
+  function resolveDirectForEpisode() {
+    const files = currentDirectFiles();
+    if (!files.length) return null;
+    const prev = state.directFile;
+    if (prev) {
+      const same =
+        files.find((f) => f.source === prev.source && f.q === prev.q) ||
+        files.find((f) => f.source === prev.source);
+      if (same) return same;
+    }
+    return files[0];
   }
 
-  /* Catalogue only, never files: playback on 9movie needs the reader's
-     own paid account, so matches are site links marked as locked. */
-  async function nineDl(ctx) {
-    for (const q of ctx.queries.slice(0, 3)) {
-      const hits = await nvSearch(q).catch(() => []);
-      if (!hits.length) continue;
-      const picked = dlPickGroup(hits, ctx);
-      if (!picked) continue;
-      const items = picked.group.map((h) => ({
-        source: 'nine',
-        id: h.id,
-        title: h.title,
-        year: Number(h.year) || 0,
-        site: h.site,
-        locked: true,
-      }));
-      return { key: 'nine', ok: true, found: items.length > 0, items };
+  /* The direct files for the current movie / episode, as server
+     buttons in the player toolbar next to FrameX / ThugTV. A button
+     shows the source, the quality and the dubbed/subbed badge. */
+  function renderDirectSources() {
+    const wrap = document.querySelector('.embed-sources');
+    if (!wrap) return;
+    wrap.querySelectorAll('.direct-src-btn').forEach((b) => b.remove());
+    const files = currentDirectFiles();
+    if (!files.length) {
+      if (state.detailSource === 'direct') {
+        state.detailSource = 'framex';
+        state.directFile = null;
+        if (state.detailEmbedActive) mountDetailEmbed();
+      }
+      updateDetailSourceUI();
+      return;
     }
-    return { key: 'nine', ok: false, found: false, items: [] };
+    for (const f of files.slice(0, 10)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'source-btn direct-src-btn';
+      b.dataset.url = f.url;
+      const label = document.createElement('span');
+      label.textContent = (DL_LABELS[f.source] || f.source) + (f.q ? ' ' + toFaDigits(f.q) : '');
+      b.appendChild(label);
+      if (f.dubbed) {
+        const badge = document.createElement('span');
+        badge.className = 'ds-badge ds-dubbed';
+        badge.textContent = 'دوبله';
+        b.appendChild(badge);
+      } else if (f.subbed) {
+        const badge = document.createElement('span');
+        badge.className = 'ds-badge ds-subbed';
+        badge.textContent = 'زیرنویس';
+        b.appendChild(badge);
+      }
+      if (f.kind) {
+        const k = document.createElement('span');
+        k.className = 'ds-kind';
+        k.textContent = f.kind;
+        b.appendChild(k);
+      }
+      b.addEventListener('click', () => {
+        state.detailSource = 'direct';
+        state.directFile = f;
+        mountDetailEmbed();
+      });
+      wrap.appendChild(b);
+    }
+    updateDetailSourceUI();
   }
 
-  /* ---------------- Rendering ---------------- */
-
-  function dlFileLink(f, showSource) {
-    const a = document.createElement('a');
-    a.className = 'dl-file';
-    a.href = f.url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    const label = document.createElement('span');
-    label.className = 'dl-file-label';
-    label.textContent = f.q ? toFaDigits(f.q) : f.kind || 'دانلود';
-    a.appendChild(label);
-    if (showSource && f.source) {
-      const src = document.createElement('span');
-      src.className = 'dl-src';
-      src.textContent = DL_LABELS[f.source] || f.source;
-      a.appendChild(src);
-    }
-    if (f.dubbed) {
-      const b = document.createElement('span');
-      b.className = 'dl-badge dl-dubbed';
-      b.textContent = 'دوبله';
-      a.appendChild(b);
-    } else if (f.subbed) {
-      const b = document.createElement('span');
-      b.className = 'dl-badge dl-subbed';
-      b.textContent = 'زیرنویس';
-      a.appendChild(b);
-    }
-    if (f.kind) {
-      const k = document.createElement('span');
-      k.className = 'dl-kind';
-      k.textContent = f.kind;
-      a.appendChild(k);
-    }
-    if (f.size) {
-      const s = document.createElement('span');
-      s.className = 'dl-size';
-      s.textContent = f.size;
-      a.appendChild(s);
-    }
-    return a;
-  }
-
-  function dlGroupHeader(label, match) {
-    const head = document.createElement('div');
-    head.className = 'dl-source';
-    const name = document.createElement('span');
-    name.textContent = label;
-    head.appendChild(name);
-    if (match && match.title) {
-      const m = document.createElement('span');
-      m.className = 'dl-source-match';
-      m.textContent = match.title + (match.year ? ` • ${toFaDigits(match.year)}` : '');
-      head.appendChild(m);
-    }
-    return head;
-  }
-
-  function dlRenderResults(body, results, type) {
-    body.innerHTML = '';
-    let any = false;
-
+  function applyDirectResults(results, type) {
     if (type === 'tv') {
-      // series: one merged tree across sources, same episode one row
-      // with all its files; each file chip says which source it is from
-      const seasons = dlMergeSeasons(results.filter((r) => r && r.found).map((r) => r.seasons || []));
-      if (seasons.length) {
-        any = true;
-        const group = document.createElement('div');
-        group.className = 'dl-group';
-        const head = document.createElement('div');
-        head.className = 'dl-source';
-        const name = document.createElement('span');
-        const foundKeys = results.filter((r) => r && r.found).map((r) => DL_LABELS[r.key] || r.key);
-        name.textContent = foundKeys.join('، ');
-        head.appendChild(name);
-        group.appendChild(head);
-        for (const s of seasons) {
-          const sDiv = document.createElement('div');
-          sDiv.className = 'dl-season';
-          const sTitle = document.createElement('div');
-          sTitle.className = 'dl-season-title';
-          sTitle.textContent = s.name;
-          sDiv.appendChild(sTitle);
-          for (const ep of s.episodes) {
-            const epDiv = document.createElement('div');
-            epDiv.className = 'dl-ep';
-            const epName = document.createElement('span');
-            epName.className = 'dl-ep-name';
-            epName.textContent = ep.name;
-            epDiv.appendChild(epName);
-            const filesDiv = document.createElement('div');
-            filesDiv.className = 'dl-files';
-            for (const f of ep.files) filesDiv.appendChild(dlFileLink(f, true));
-            epDiv.appendChild(filesDiv);
-            sDiv.appendChild(epDiv);
-          }
-          group.appendChild(sDiv);
-        }
-        body.appendChild(group);
-      }
+      state.directSeasons = dlMergeSeasons(results.filter((r) => r && r.found).map((r) => r.seasons || []));
+      state.directFiles = [];
     } else {
-      // movies: file rows grouped by source
+      const files = [];
+      const seen = new Set();
       for (const r of results) {
-        if (!r || !r.found || !(r.files || []).length) continue;
-        any = true;
-        const group = document.createElement('div');
-        group.className = 'dl-group';
-        group.appendChild(dlGroupHeader(DL_LABELS[r.key] || r.key, r.match));
-        const filesDiv = document.createElement('div');
-        filesDiv.className = 'dl-files';
-        for (const f of r.files) filesDiv.appendChild(dlFileLink(f, false));
-        group.appendChild(filesDiv);
-        body.appendChild(group);
+        if (!r || !r.found) continue;
+        for (const f of r.files || []) {
+          if (!f || !f.url || seen.has(f.url)) continue;
+          seen.add(f.url);
+          files.push(f);
+        }
       }
+      state.directFiles = files;
+      state.directSeasons = [];
     }
-
-    // 9movie: catalogue links, marked as needing a subscription
-    for (const r of results) {
-      if (!r || r.key !== 'nine' || !r.found || !(r.items || []).length) continue;
-      any = true;
-      const group = document.createElement('div');
-      group.className = 'dl-group';
-      group.appendChild(dlGroupHeader(DL_LABELS.nine, null));
-      const note = document.createElement('p');
-      note.className = 'dl-locked-note';
-      note.textContent = 'پخش در این منبع نیازمند اشتراک ناین‌مووی است — لینک به صفحهٔ عنوان در سایت می‌رود.';
-      group.appendChild(note);
-      const filesDiv = document.createElement('div');
-      filesDiv.className = 'dl-files';
-      for (const it of r.items) {
-        if (!/^https?:\/\//i.test(it.site || '')) continue;
-        const a = document.createElement('a');
-        a.className = 'dl-file dl-locked';
-        a.href = it.site;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        const label = document.createElement('span');
-        label.className = 'dl-file-label';
-        label.textContent = it.title + (it.year ? ` (${toFaDigits(it.year)})` : '');
-        a.appendChild(label);
-        const b = document.createElement('span');
-        b.className = 'dl-badge dl-locked-badge';
-        b.textContent = 'نیاز به اشتراک';
-        a.appendChild(b);
-        filesDiv.appendChild(a);
-      }
-      group.appendChild(filesDiv);
-      body.appendChild(group);
-    }
-    return any;
+    renderDirectSources();
   }
 
-  async function loadDetailDownloads(item) {
-    const section = document.getElementById('dl-section');
-    const body = document.getElementById('dl-body');
-    if (!section || !body) return;
+  async function loadDetailDirect(item) {
     const gen = ++dlGen;
     const stillCurrent = () => state.detailItem && state.detailItem.id === item.id && dlGen === gen;
 
@@ -4495,39 +4396,120 @@
     };
     const queries = dlQueries(ctx.titleFa, ctx.titleEn, ctx.title);
     if (!queries.length) {
-      section.hidden = true;
+      state.directFiles = [];
+      state.directSeasons = [];
+      renderDirectSources();
       return;
     }
     ctx.queries = queries;
 
-    // cached answer for this title (30 min) — the section still shows
-    // the loading line only when a fresh lookup is needed
+    // cached answer for this title (30 min)
     const cached = dlCache.get(item.id);
     if (cached && Date.now() - cached.at < DL_TTL_MS) {
-      section.hidden = false;
-      const any = dlRenderResults(body, cached.results, type);
-      if (!any) section.hidden = true;
+      applyDirectResults(cached.results, type);
       return;
     }
-
-    section.hidden = false;
-    body.innerHTML = '';
-    const loading = document.createElement('p');
-    loading.className = 'dl-loading';
-    loading.textContent = 'در حال جستجوی لینک‌های دانلود…';
-    body.appendChild(loading);
 
     const results = await Promise.all([
       dlWithDeadline(filmjuDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
       dlWithDeadline(donyaDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
       dlWithDeadline(nextmovieDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
-      dlWithDeadline(nineDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
     ]);
     if (!stillCurrent()) return;
     if (dlCache.size > 200) dlCache.clear();
     dlCache.set(item.id, { at: Date.now(), results });
-    const any = dlRenderResults(body, results, type);
-    if (!any) section.hidden = true;
+    applyDirectResults(results, type);
+  }
+
+  /* Play a direct file in the modal's own <video> (not an embed):
+     mp4/webm play natively; HLS goes through hls.js with the
+     manifest routed via the first relay's /fetch (for CORS); mkv is
+     tried natively only when the browser claims it can play it —
+     otherwise the file opens in a new tab, which is the download
+     path for mkv. An unplayable file also falls back to a new tab,
+     with a toast saying so. */
+  async function mountDirectVideo(f) {
+    if (!f || !f.url) return;
+    const url = f.url;
+    const kind = String(f.kind || dlKind(url) || '').toLowerCase();
+    const isHls = /\.m3u8(?:$|\?)/i.test(url) || kind === 'm3u8';
+    const probe = document.createElement('video');
+
+    if (kind === 'mkv' && !probe.canPlayType('video/x-matroska')) {
+      showToast('مرورگر mkv را پخش نمی‌کند — فایل در تب جدید باز شد');
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
+    let playUrl = url;
+    let HlsLib = null;
+    if (isHls) {
+      const relay = ytRelayOrigin(0);
+      playUrl = relay ? relay + '/fetch?url=' + encodeURIComponent(url) : url;
+      HlsLib = await ensureLocalHlsJs();
+      if (!HlsLib && !probe.canPlayType('application/vnd.apple.mpegurl')) {
+        showToast('مرورگر شما HLS را پخش نمی‌کند — فایل در تب جدید باز شد');
+        window.open(url, '_blank', 'noopener');
+        return;
+      }
+    }
+
+    destroyDetailHls();
+    const host = document.getElementById('embed-frame-host');
+    const placeholder = document.getElementById('embed-placeholder');
+    placeholder.hidden = true;
+    host.innerHTML = '';
+    const video = document.createElement('video');
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.className = 'detail-video';
+
+    const openExternally = () => {
+      showToast('پخش این فایل ممکن نشد — فایل در تب جدید باز می‌شود');
+      window.open(url, '_blank', 'noopener');
+    };
+
+    if (isHls && HlsLib && HlsLib.isSupported()) {
+      const hls = new HlsLib({
+        enableWorker: true,
+        lowLatencyMode: false,
+        manifestLoadingTimeOut: 60000,
+        manifestLoadingMaxRetry: 0,
+        levelLoadingTimeOut: 60000,
+        levelLoadingMaxRetry: 0,
+        fragLoadingTimeOut: 60000,
+        fragLoadingMaxRetry: 2,
+        fragLoadingRetryDelay: 3000,
+      });
+      state.detailHls = hls;
+      hls.loadSource(playUrl);
+      hls.attachMedia(video);
+      hls.on(HlsLib.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+      hls.on(HlsLib.Events.ERROR, (_, data) => {
+        if (data && data.fatal) {
+          destroyDetailHls();
+          openExternally();
+        }
+      });
+    } else {
+      video.src = playUrl;
+      video.onerror = openExternally;
+      video.onloadedmetadata = () => video.play().catch(() => {});
+    }
+    host.appendChild(video);
+
+    state.detailEmbedActive = true;
+    updateDetailSourceUI();
+    recordContinueWatching({
+      id: state.detailItem.id,
+      type: getMediaType(state.detailItem),
+      season: getMediaType(state.detailItem) === 'tv' ? state.detailSeason : undefined,
+      episode: getMediaType(state.detailItem) === 'tv' ? state.detailEpisode : undefined,
+      progress: 30,
+      updatedAt: Date.now(),
+      snapshot: state.detailItem,
+    });
   }
 
   function populateSeasonEpisodeSelects(seasonCount, defaultEpisodes) {
@@ -4582,13 +4564,30 @@
   function updateDetailSourceUI() {
     document.getElementById('src-framex').classList.toggle('is-active', state.detailSource === 'framex');
     document.getElementById('src-thugtv').classList.toggle('is-active', state.detailSource === 'thugtv');
+    document.querySelectorAll('.direct-src-btn').forEach((b) => {
+      b.classList.toggle(
+        'is-active',
+        state.detailSource === 'direct' && !!state.directFile && b.dataset.url === state.directFile.url
+      );
+    });
     if (state.detailItem) {
-      const url = getEmbedUrl(state.detailSource, state.detailItem, state.detailSeason, state.detailEpisode);
+      const url =
+        state.detailSource === 'direct' && state.directFile
+          ? state.directFile.url
+          : getEmbedUrl(state.detailSource, state.detailItem, state.detailSeason, state.detailEpisode);
       document.getElementById('embed-newtab-btn').href = url;
     }
   }
 
+  function destroyDetailHls() {
+    if (state.detailHls) {
+      try { state.detailHls.destroy(); } catch (_) {}
+      state.detailHls = null;
+    }
+  }
+
   function clearDetailEmbed() {
+    destroyDetailHls();
     const host = document.getElementById('embed-frame-host');
     host.innerHTML = '';
     document.getElementById('embed-placeholder').hidden = false;
@@ -4597,6 +4596,11 @@
 
   function mountDetailEmbed() {
     if (!state.detailItem) return;
+    if (state.detailSource === 'direct') {
+      mountDirectVideo(state.directFile);
+      return;
+    }
+    destroyDetailHls();
     const url = getEmbedUrl(state.detailSource, state.detailItem, state.detailSeason, state.detailEpisode);
     const host = document.getElementById('embed-frame-host');
     const placeholder = document.getElementById('embed-placeholder');
@@ -4624,6 +4628,24 @@
       updatedAt: Date.now(),
       snapshot: state.detailItem,
     });
+  }
+
+  /* After a season/episode change while a direct file is playing:
+     pick the same source's file for the new episode, or fall back to
+     FrameX when this episode has no direct file. */
+  function remountDetailEmbed() {
+    if (state.detailSource === 'direct') {
+      const f = resolveDirectForEpisode();
+      if (!f) {
+        showToast('برای این قسمت فایل مستقیم نیست — فریم‌ایکس');
+        state.detailSource = 'framex';
+        state.directFile = null;
+      } else {
+        state.directFile = f;
+      }
+    }
+    if (state.detailEmbedActive) mountDetailEmbed();
+    else updateDetailSourceUI();
   }
 
   function closeDetailModal() {
@@ -5361,13 +5383,11 @@
 
     document.getElementById('src-framex').addEventListener('click', () => {
       state.detailSource = 'framex';
-      if (state.detailEmbedActive) mountDetailEmbed();
-      else updateDetailSourceUI();
+      remountDetailEmbed();
     });
     document.getElementById('src-thugtv').addEventListener('click', () => {
       state.detailSource = 'thugtv';
-      if (state.detailEmbedActive) mountDetailEmbed();
-      else updateDetailSourceUI();
+      remountDetailEmbed();
     });
 
     document.getElementById('embed-theater-btn').addEventListener('click', () => {
@@ -5391,20 +5411,17 @@
       state.detailSeason = Number(e.target.value) || 1;
       state.detailEpisode = 1;
       populateSeasonEpisodeSelects(10, 24);
-      if (state.detailEmbedActive) mountDetailEmbed();
-      else updateDetailSourceUI();
+      remountDetailEmbed();
     });
     document.getElementById('episode-select').addEventListener('change', (e) => {
       state.detailEpisode = Number(e.target.value) || 1;
-      if (state.detailEmbedActive) mountDetailEmbed();
-      else updateDetailSourceUI();
+      remountDetailEmbed();
     });
     document.getElementById('prev-ep-btn').addEventListener('click', () => {
       if (state.detailEpisode > 1) {
         state.detailEpisode -= 1;
         document.getElementById('episode-select').value = String(state.detailEpisode);
-        if (state.detailEmbedActive) mountDetailEmbed();
-        else updateDetailSourceUI();
+        remountDetailEmbed();
       }
     });
     document.getElementById('next-ep-btn').addEventListener('click', () => {
@@ -5412,8 +5429,7 @@
       if (state.detailEpisode < eSel.options.length) {
         state.detailEpisode += 1;
         eSel.value = String(state.detailEpisode);
-        if (state.detailEmbedActive) mountDetailEmbed();
-        else updateDetailSourceUI();
+        remountDetailEmbed();
       }
     });
 
