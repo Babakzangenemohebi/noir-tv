@@ -3165,9 +3165,16 @@
     for (let i = from; i < to; i++) if (i !== sticky) order.push(i);
     for (const i of order) {
       jobs.push((async () => {
-        const data = await ytFetchFrom(i, `/yt/player?videoId=${encodeURIComponent(video.videoId)}`, { timeoutMs: 25000 });
-        if (!data.hlsManifestUrl) throw new Error('no hls manifest');
-        return { data, relayIdx: i };
+        try {
+          const data = await ytFetchFrom(i, `/yt/player?videoId=${encodeURIComponent(video.videoId)}`, { timeoutMs: 25000 });
+          if (!data.hlsManifestUrl) throw new Error('no hls manifest');
+          return { data, relayIdx: i };
+        } catch (e) {
+          // Keep the relay's own error (it carries the JSON reason,
+          // e.g. {"error":"video not playable","reason":"..."}).
+          state.ytLastPlayerError = String((e && e.message) || e);
+          throw e;
+        }
       })());
     }
     try {
@@ -3197,11 +3204,27 @@
     setPlayerStatus(false, 'تلاش برای پخش متوقف شد.', true, false);
   }
 
+  // Turn a relay /yt/player failure ("relay 1 HTTP 502: {"error":"video
+  // not playable","reason":"..."...}") into a short Persian reason for
+  // the final failure message, so a genuinely unplayable video does not
+  // look like "the relays didn't answer".
+  function ytPlayerErrorFa(raw) {
+    if (!raw) return '';
+    const m = raw.match(/"reason"\s*:\s*"([^"]*)"/) || raw.match(/"error"\s*:\s*"([^"]*)"/);
+    const reason = m ? m[1] : raw;
+    if (/This video is unavailable/i.test(reason)) return 'این ویدیو در دسترس نیست';
+    if (/player timeout/i.test(reason)) return 'رله‌ها به‌موقع جواب ندادند';
+    if (/Precondition check failed|innertube player HTTP 4/i.test(reason)) return 'یوتیوب درخواست را رد کرد';
+    if (/video not playable/i.test(reason)) return 'این ویدیو قابل پخش نیست';
+    return '';
+  }
+
   async function loadYtPlayer(video, startRelayIdx) {
     // Generation guard: a newer load (relay switch, quick re-open)
     // makes the in-flight loop bail out instead of hijacking it.
     const gen = ++state.ytLoadGen;
     state.ytRetryStop = false;
+    state.ytLastPlayerError = '';
     // The manifest fetch from a relay is flaky (googlevideo is slow
     // from datacenter IPs: 10-30s, sometimes never), and each attempt
     // is a fresh draw — Babak saw more videos play on a later try
@@ -3216,7 +3239,10 @@
       if (round > 0) setPlayerStatus(true, `در حال تلاش دوباره… تلاش ${toFaDigits(round + 1)} از ۶`, false, false);
       const picked = await raceYtPlayer(video, startRelayIdx);
       if (state.playerMode !== 'yt' || gen !== state.ytLoadGen || state.ytRetryStop) { setYtStopBtn(false); return; }
-      if (!picked) break;
+      // A failed /yt/player race (all relays) is retried like any other
+      // failure — it used to `break` here, so a fast relay failure
+      // showed the error instantly with no visible retry at all.
+      if (!picked) continue;
       const { data, relayIdx } = picked;
       state.ytPlayerRelay = relayIdx;
       state.playerItem = { ...video, title: data.title || video.title, channel: data.author || video.channel };
@@ -3233,9 +3259,12 @@
     setYtStopBtn(false);
     if (state.playerMode !== 'yt' || state.ytRetryStop) return;
     const pinned = ytSelectedRelay();
-    setPlayerStatus(false, pinned >= 0
-      ? `پخش این ویدیو ممکن نشد — رلهٔ ${ytRelayLabel(pinned)} جواب نداد. رلهٔ دیگری انتخاب کنید یا به «خودکار» برگردید.`
-      : 'پخش این ویدیو ممکن نشد — رله‌ها جواب ندادند. دوباره امتحان کنید.', true, false);
+    const reasonFa = ytPlayerErrorFa(state.ytLastPlayerError || '');
+    let msg;
+    if (reasonFa) msg = `پخش این ویدیو ممکن نشد — ${reasonFa}.`;
+    else if (pinned >= 0) msg = `پخش این ویدیو ممکن نشد — رلهٔ ${ytRelayLabel(pinned)} جواب نداد. رلهٔ دیگری انتخاب کنید یا به «خودکار» برگردید.`;
+    else msg = 'پخش این ویدیو ممکن نشد — رله‌ها جواب ندادند. دوباره امتحان کنید.';
+    setPlayerStatus(false, msg, true, false);
   }
 
   // Playlist URLs hls.js will ask for after the master manifest: every
