@@ -1,5 +1,5 @@
 {
- "count": 2010,
+ "count": 2015,
  "generatedAt": "2026-12-11T15:29:57Z",
  "groups": [
   {
@@ -100,7 +100,7 @@
   {
    "id": "world",
    "label": "سایر کشورها",
-   "count": 207
+   "count": 212
   },
   {
    "id": "it",
@@ -16576,7 +16576,7 @@
    "sources": [
     {
      "title": "سرور اصلی",
-     "url": "https://barinaslive1.boldmss.com/ESPN_3/ESPN_3.isml/ESPN_3.m3u8"
+     "url": "http://38.250.174.39:8199/play/a01l/index.m3u8"
     }
    ],
    "vpn": false,
@@ -16595,7 +16595,7 @@
    "sources": [
     {
      "title": "سرور اصلی",
-     "url": "https://barinaslive1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8"
+     "url": "http://38.250.174.39:8199/play/a03i/index.m3u8"
     }
    ],
    "vpn": false,
@@ -16614,7 +16614,7 @@
    "sources": [
     {
      "title": "سرور اصلی",
-     "url": "https://barinaslive1.boldmss.com/ESPN_5/ESPN_5.isml/ESPN_5.m3u8"
+     "url": "http://181.78.12.119:16123/play/ch19/index.m3u8"
     }
    ],
    "vpn": false,
@@ -16633,7 +16633,7 @@
    "sources": [
     {
      "title": "سرور اصلی",
-     "url": "https://barinaslive1.boldmss.com/ESPN_6/ESPN_6.isml/ESPN_6.m3u8"
+     "url": "http://38.250.174.39:8199/play/a01a/index.m3u8"
     }
    ],
    "vpn": false,
@@ -39953,6 +39953,101 @@
    "fa": true,
    "country": "fa",
    "countryFa": "فارسی"
+  },
+  {
+   "id": "x:161",
+   "name": "ESPN Latin America",
+   "nameEn": "ESPN Latin America",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://181.78.211.244:8005/play/a08q/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:162",
+   "name": "ESPN 2 Latin America",
+   "nameEn": "ESPN 2 Latin America",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://38.211.118.56:50002/play/a0fa/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:163",
+   "name": "Movistar Deportes",
+   "nameEn": "Movistar Deportes",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://186.33.57.100:8000/play/a2m7/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:164",
+   "name": "Movistar Plus",
+   "nameEn": "Movistar Plus",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://190.108.91.206:9050/play/a0bb/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:165",
+   "name": "beIN Sports English 1",
+   "nameEn": "beIN Sports English 1",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://27.124.71.27/beIN_Sports_1/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   }
  ]
 }
