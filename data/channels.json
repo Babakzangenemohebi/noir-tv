@@ -1,21 +1,21 @@
 {
- "count": 1987,
- "generatedAt": "2026-12-07T15:43:11Z",
+ "count": 2052,
+ "generatedAt": "2026-12-11T15:29:57Z",
  "groups": [
   {
    "id": "fa",
    "label": "فارسی",
-   "count": 456
+   "count": 457
   },
   {
    "id": "ku",
    "label": "کوردی",
-   "count": 12
+   "count": 34
   },
   {
    "id": "us",
    "label": "آمریکا",
-   "count": 24
+   "count": 23
   },
   {
    "id": "tr",
@@ -100,7 +100,7 @@
   {
    "id": "world",
    "label": "سایر کشورها",
-   "count": 207
+   "count": 250
   },
   {
    "id": "it",
@@ -1208,6 +1208,10 @@
     "general"
    ],
    "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://ncdn.telewebion.ir/atrak/live/playlist.m3u8"
+    },
     {
      "title": "سرور اصلی",
      "url": "https://ncdn.telewebion.ir/atrak/live/playlist.m3u8"
@@ -3783,6 +3787,10 @@
    "sources": [
     {
      "title": "سرور اصلی",
+     "url": "http://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8"
+    },
+    {
+     "title": "سرور اصلی",
      "url": "https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8"
     }
    ],
@@ -4367,11 +4375,15 @@
     },
     {
      "title": "سرور 1",
+     "url": "http://46.245.122.7:8080/hls/sl2/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب خارج",
      "url": "https://sltwohls.wns.live/hls/stream.m3u8"
     },
     {
      "title": "سرورمناسب ایران۲",
-     "url": "http://46.245.122.7:8080/hls/sl2/stream.m3u8"
+     "url": "https://cp13.adabmedia.com/hls/sl2/stream.m3u8"
     },
     {
      "title": "سرورمناسب خارج۱",
@@ -4496,6 +4508,18 @@
    ],
    "sources": [
     {
+     "title": "سرورمناسب ایران2",
+     "url": "https://cp12.adabmedia.com/hls/fx1/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "https://fxhls.wns.live/hls/stream.m3u8"
+    },
+    {
+     "title": "سرورمناسب ایران1",
+     "url": "https://cp13.adabmedia.com/hls/fx1/stream.m3u8"
+    },
+    {
      "title": "سرور 1",
      "url": "https://fxtvhls.wns.live/hls/stream.m3u8"
     },
@@ -4528,11 +4552,15 @@
     },
     {
      "title": "سرور 1",
+     "url": "http://46.245.122.7:8080/hls/fx2/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب خارج",
      "url": "https://toonixhls.wns.live/hls/stream.m3u8"
     },
     {
      "title": "سرورمناسب ایران۲",
-     "url": "http://46.245.122.7:8080/hls/fx2/stream.m3u8"
+     "url": "https://cp13.adabmedia.com/hls/fx2/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -4771,16 +4799,20 @@
    ],
    "sources": [
     {
-     "title": "سرور مناسب ایران ۱",
+     "title": "سرورمناسب ایران۲",
      "url": "https://cp12.adabmedia.com/hls/mtc/stream.m3u8"
     },
     {
      "title": "سرور 1",
-     "url": "https://mtchls.wns.live/hls/stream.m3u8"
+     "url": "http://46.245.122.7:8080/hls/mtc/stream.m3u8"
     },
     {
-     "title": "سرورمناسب ایران۲",
-     "url": "http://46.245.122.7:8080/hls/mtc/stream.m3u8"
+     "title": "سرور مناسب ایران ۱",
+     "url": "https://cp13.adabmedia.com/hls/mtc/stream.m3u8"
+    },
+    {
+     "title": "سرورمناسب خارج۱",
+     "url": "https://mtchls.wns.live/hls/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -4893,16 +4925,24 @@
    ],
    "sources": [
     {
+     "title": "سرورخارج2",
+     "url": "https://stream.bitaneshan.com/play/QG5qgUo6kIuQjklFE933EQ__/stream_1.m3u8"
+    },
+    {
      "title": "سرورمناسب ایران1",
      "url": "https://cp12.adabmedia.com/hls/ekranm/stream.m3u8"
     },
     {
      "title": "سرور 1",
-     "url": "https://main.ardanmi.com/live/C9cI_oISFYvgP1_lcKgj6g__/master.m3u8"
+     "url": "http://46.245.122.7:8080/hls/ekranm/stream.m3u8"
     },
     {
-     "title": "سرورخارج2",
-     "url": "https://stream.bitaneshan.com/play/QG5qgUo6kIuQjklFE933EQ__/stream_1.m3u8"
+     "title": "سرور مناسب ایران ۲",
+     "url": "https://cp13.adabmedia.com/hls/ekranm/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "https://main.ardanmi.com/live/C9cI_oISFYvgP1_lcKgj6g__/master.m3u8"
     }
    ],
    "vpn": false,
@@ -5221,6 +5261,10 @@
    ],
    "sources": [
     {
+     "title": "سرورخارج2",
+     "url": "https://stream.bitaneshan.com/play/UXObxwwQypSJ6ldhTSwNaQ__/stream_1.m3u8"
+    },
+    {
      "title": "سرور 1",
      "url": "https://10g.vitarani.com/live/DuWplb6wGAwV0A_NhVTeDA__/master.m3u8"
     },
@@ -5231,10 +5275,6 @@
     {
      "title": "سرور مناسب ایران ۲",
      "url": "https://balance.footballii.ir/hls2/bein1.m3u8"
-    },
-    {
-     "title": "سرورخارج2",
-     "url": "https://stream.bitaneshan.com/play/UXObxwwQypSJ6ldhTSwNaQ__/stream_1.m3u8"
     }
    ],
    "vpn": false,
@@ -5488,6 +5528,10 @@
     {
      "title": "سرور 1",
      "url": "http://46.245.122.7:8080/hls/TunnelZaman/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب ایران ۲",
+     "url": "https://cp13.adabmedia.com/hls/TunnelZaman/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -5779,6 +5823,10 @@
     {
      "title": "سرور 1",
      "url": "http://46.245.122.7:8080/hls/gment/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب ایران ۲",
+     "url": "https://cp13.adabmedia.com/hls/gment/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -5804,11 +5852,11 @@
      "url": "https://stream.bitaneshan.com/play/TVtCS71N8xTA4ymgp9u19g__/stream_1.m3u8"
     },
     {
-     "title": "سرور 1",
+     "title": "سرورمناسب ایران۱",
      "url": "https://cp12.adabmedia.com/hls/live2/stream.m3u8"
     },
     {
-     "title": "سرورمناسب ایران۲",
+     "title": "سرور 1",
      "url": "http://46.245.122.7:8080/hls/live2/stream.m3u8"
     }
    ],
@@ -5836,11 +5884,15 @@
     },
     {
      "title": "سرور 1",
-     "url": "https://10g.vitarani.com/live/deOXYsjTHd3bR16W1v2YOw__/master.m3u8"
+     "url": "http://46.245.122.7:8080/hls/live4/stream.m3u8"
     },
     {
      "title": "سرورمناسب ایران۲",
-     "url": "http://46.245.122.7:8080/hls/live4/stream.m3u8"
+     "url": "https://cp13.adabmedia.com/hls/live4/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "https://10g.vitarani.com/live/deOXYsjTHd3bR16W1v2YOw__/master.m3u8"
     }
    ],
    "vpn": false,
@@ -5885,8 +5937,12 @@
      "url": "https://stream.bitaneshan.com/play/dXeGPg59uduaEASEr_e5VA__/master.m3u8"
     },
     {
-     "title": "سرورمناسب ایران1",
+     "title": "سرور مناسب ایران ۲",
      "url": "https://cp12.adabmedia.com/hls/gmjun/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "http://46.245.122.7:8080/hls/gmjun/stream.m3u8"
     },
     {
      "title": "سرور 1",
@@ -5912,12 +5968,16 @@
      "url": "https://stream.bitaneshan.com/play/dq1jFpJFtGJoQMoBSywbWg__/stream_1.m3u8"
     },
     {
-     "title": "سرورمناسب ایران",
+     "title": "سرورمناسب ایران۱",
      "url": "https://cp12.adabmedia.com/hls/drama/stream.m3u8"
     },
     {
      "title": "سرور 1",
      "url": "http://46.245.122.7:8080/hls/drama/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب ایران ۲",
+     "url": "https://cp13.adabmedia.com/hls/drama/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -6038,12 +6098,16 @@
    ],
    "sources": [
     {
-     "title": "سرورخارج2",
+     "title": "سرور 1",
      "url": "https://stream.bitaneshan.com/play/_a_F0aS_nq4xe05_KK8JiA__/stream_1.m3u8"
     },
     {
      "title": "سرورمناسب ایران۱",
      "url": "https://cp12.adabmedia.com/hls/live1/stream.m3u8"
+    },
+    {
+     "title": "سرورمناسب ایران۲",
+     "url": "https://cp13.adabmedia.com/hls/live1/stream.m3u8"
     },
     {
      "title": "سرور 1",
@@ -6114,6 +6178,37 @@
    "countryFa": "فارسی"
   },
   {
+   "id": "fa:906",
+   "name": "جم فود 2",
+   "nameEn": "Gem Food 2",
+   "logo": "https://api.iptvdark.workers.dev/img/1782140219548.png",
+   "cats": [
+    "movies"
+   ],
+   "sources": [
+    {
+     "title": "سرورخارج2",
+     "url": "https://stream.bitaneshan.com/play/JsTnQiZTcsXsZS8vu2vybg__/master.m3u8"
+    },
+    {
+     "title": "سرورمناسب ایران1",
+     "url": "https://cp12.adabmedia.com/hls/gmfood2/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "http://46.245.122.7:8080/hls/gmfood2/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب ایران ۲",
+     "url": "https://cp13.adabmedia.com/hls/gmfood2/stream.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "fa",
+   "countryFa": "فارسی"
+  },
+  {
    "id": "fa:677",
    "name": "جم فیت",
    "nameEn": "Gem Fit",
@@ -6132,11 +6227,15 @@
     },
     {
      "title": "سرور 1",
-     "url": "https://gems1-new.ardanmi.com/live/q5Y9wBro0HDSmexfc7SNnw__/master.m3u8"
+     "url": "http://46.245.122.7:8080/hls/gmfit/stream.m3u8"
     },
     {
      "title": "سرورمناسب ایران2",
-     "url": "http://46.245.122.7:8080/hls/gmfit/stream.m3u8"
+     "url": "https://cp13.adabmedia.com/hls/gmfit/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "https://gems1-new.ardanmi.com/live/q5Y9wBro0HDSmexfc7SNnw__/master.m3u8"
     }
    ],
    "vpn": false,
@@ -6289,31 +6388,12 @@
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://northtelecom.b-cdn.net/GEMPIXEL.m3u8"
-    }
-   ],
-   "vpn": false,
-   "fa": true,
-   "country": "fa",
-   "countryFa": "فارسی"
-  },
-  {
-   "id": "fa:906",
-   "name": "جم پیکسل",
-   "nameEn": "GEM Pixel",
-   "logo": "https://i.ibb.co/Q3tkbPrn/icon-27.png",
-   "cats": [
-    "movies"
-   ],
-   "sources": [
-    {
      "title": "سرور ایران",
      "url": "https://persiran.online/codes/spf-aparat.php?url=https%3A%2F%2Fgg.hls2.xyz%2Flive%2FIR%2520-%2520GEM%2520Pixel2%2Fplaylist.m3u8"
     },
     {
-     "title": "مناسب ایران",
-     "url": "https://glserver1.tamashaland.com/live/aBCH96886YznRbGOiqTnnQ__/stream_0.m3u8"
+     "title": "سرور 1",
+     "url": "https://northtelecom.b-cdn.net/GEMPIXEL.m3u8"
     }
    ],
    "vpn": false,
@@ -6343,6 +6423,10 @@
      "url": "http://46.245.122.7:8080/hls/gmcl/stream.m3u8"
     },
     {
+     "title": "سرورمناسب ایران۱",
+     "url": "https://cp13.adabmedia.com/hls/gmcl/stream.m3u8"
+    },
+    {
      "title": "سرورمناسب خارج",
      "url": "https://northtelecom.b-cdn.net/GEMCLASSIC/1_1001_Video.m3u8"
     }
@@ -6368,6 +6452,14 @@
     {
      "title": "سرور مناسب ایران ۱",
      "url": "https://cp12.adabmedia.com/hls/gmcm/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "http://46.245.122.7:8080/hls/gmcm/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب ایران ۲",
+     "url": "https://cp13.adabmedia.com/hls/gmcm/stream.m3u8"
     },
     {
      "title": "سرور 1",
@@ -6403,6 +6495,10 @@
     {
      "title": "سرورمناسب ایران1",
      "url": "https://cp12.adabmedia.com/hls/gmkid/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "http://46.245.122.7:8080/hls/gmkid/stream.m3u8"
     },
     {
      "title": "سرور 1",
@@ -6642,12 +6738,16 @@
    ],
    "sources": [
     {
-     "title": "سرورمناسب ایران۱",
+     "title": "سرورمناسب ایران۲",
      "url": "https://cp12.adabmedia.com/hls/rjavan/stream.m3u8"
     },
     {
      "title": "سرور 1",
      "url": "https://rjtvhls.wns.live/hls/stream.m3u8"
+    },
+    {
+     "title": "سرورمناسب ایران۱",
+     "url": "https://cp13.adabmedia.com/hls/rjavan/stream.m3u8"
     },
     {
      "title": "سرورمناسب ایران۲",
@@ -6711,12 +6811,16 @@
    ],
    "sources": [
     {
-     "title": "سرورمناسب ایران۱",
+     "title": "سرور مناسب ایران ۲",
      "url": "https://cp12.adabmedia.com/hls/ravitv/stream.m3u8"
     },
     {
      "title": "سرور 1",
      "url": "https://hls.ravitv.com/hls/stream.m3u8"
+    },
+    {
+     "title": "سرورمناسب ایران۱",
+     "url": "https://cp13.adabmedia.com/hls/ravitv/stream.m3u8"
     },
     {
      "title": "سرورمناسب ایران۲",
@@ -6761,16 +6865,20 @@
      "url": "https://stream.bitaneshan.com/live/VTFD8oMFwg3rLG_Q_krU3Q__/stream_1.m3u8"
     },
     {
-     "title": "سرورمناسب ایران۱",
+     "title": "سرورمناسب ایران۲",
      "url": "https://cp12.adabmedia.com/hls/RUB/stream.m3u8"
     },
     {
      "title": "سرور 1",
-     "url": "https://serversecond.ardanmi.com/live/_nsWt3cWvb_aS5rW206MXA__/master.m3u8"
+     "url": "http://46.245.122.7:8080/hls/RUB/stream.m3u8"
     },
     {
-     "title": "سرورمناسب ایران۲",
-     "url": "http://46.245.122.7:8080/hls/RUB/stream.m3u8"
+     "title": "سرورمناسب ایران۱",
+     "url": "https://cp13.adabmedia.com/hls/RUB/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "https://serversecond.ardanmi.com/live/_nsWt3cWvb_aS5rW206MXA__/master.m3u8"
     }
    ],
    "vpn": false,
@@ -6830,16 +6938,20 @@
      "url": "https://stream.bitaneshan.com/play/_BtbWCC1rQ8iz_9Pqw3v7A__/stream_1.m3u8"
     },
     {
-     "title": "سرورمناسب ایران۱",
+     "title": "سرورمناسب ایران۲",
      "url": "https://cp12.adabmedia.com/hls/RIV/stream.m3u8"
     },
     {
      "title": "سرور 1",
-     "url": "https://river.ardanmi.com/live/39BcYG5D6CoQJLrhPPzlBA__/master.m3u8"
+     "url": "http://46.245.122.7:8080/hls/RIV/stream.m3u8"
     },
     {
-     "title": "سرورمناسب ایران۲",
-     "url": "http://46.245.122.7:8080/hls/RIV/stream.m3u8"
+     "title": "سرورمناسب ایران۱",
+     "url": "https://cp13.adabmedia.com/hls/RIV/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "https://river.ardanmi.com/live/39BcYG5D6CoQJLrhPPzlBA__/master.m3u8"
     }
    ],
    "vpn": false,
@@ -7474,12 +7586,16 @@
    ],
    "sources": [
     {
-     "title": "سرورمناسب ایران۱",
+     "title": "سرور مناسب ایران ۲",
      "url": "https://cp12.adabmedia.com/hls/khatereh/stream.m3u8"
     },
     {
      "title": "سرور 1",
      "url": "http://46.245.122.7:8080/hls/khatereh/stream.m3u8"
+    },
+    {
+     "title": "سرورمناسب ایران۱",
+     "url": "https://cp13.adabmedia.com/hls/khatereh/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -8222,6 +8338,10 @@
     {
      "title": "سرور 1",
      "url": "https://live.yourtime.tv/hls/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب ایران ۲",
+     "url": "https://cp13.adabmedia.com/hls/ytime/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -8355,6 +8475,10 @@
     {
      "title": "سرور 1",
      "url": "https://cp12.adabmedia.com/hls/funplus/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب ایران ۲",
+     "url": "https://cp13.adabmedia.com/hls/funplus/stream.m3u8"
     },
     {
      "title": "سرور 3",
@@ -8498,16 +8622,20 @@
    ],
    "sources": [
     {
-     "title": "سرورمناسب ایران1",
+     "title": "سرورمناسب ایران2",
      "url": "https://cp12.adabmedia.com/hls/4utv/stream.m3u8"
     },
     {
      "title": "سرور 1",
+     "url": "http://46.245.122.7:8080/hls/4utv/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب خارج",
      "url": "https://familyhls.4utv.live/hls/stream.m3u8"
     },
     {
-     "title": "سرورمناسب ایران2",
-     "url": "http://46.245.122.7:8080/hls/4utv/stream.m3u8"
+     "title": "سرورمناسب ایران1",
+     "url": "https://cp13.adabmedia.com/hls/4utv/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -8685,16 +8813,20 @@
    ],
    "sources": [
     {
-     "title": "سرور 1",
+     "title": "سرور مناسب ایران ۲",
      "url": "https://cp12.adabmedia.com/hls/MusicVideo24/stream.m3u8"
+    },
+    {
+     "title": "سرور 1",
+     "url": "http://46.245.122.7:8080/hls/MusicVideo24/stream.m3u8"
+    },
+    {
+     "title": "سرورمناسب ایران۱",
+     "url": "https://cp13.adabmedia.com/hls/MusicVideo24/stream.m3u8"
     },
     {
      "title": "سرور 3",
      "url": "http://cp13.adabmedia.com/hls/MusicVideo24/stream.m3u8"
-    },
-    {
-     "title": "سرورمناسب ایران۲",
-     "url": "http://46.245.122.7:8080/hls/MusicVideo24/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -9643,6 +9775,14 @@
     },
     {
      "title": "سرور 1",
+     "url": "http://46.245.122.7:8080/hls/pm30/stream.m3u8"
+    },
+    {
+     "title": "سرور مناسب ایران ۲",
+     "url": "https://cp13.adabmedia.com/hls/pm30/stream.m3u8"
+    },
+    {
+     "title": "سرورمناسب خارج",
      "url": "https://pmchls.wns.live/hls/stream.m3u8"
     }
    ],
@@ -10178,6 +10318,234 @@
    "countryFa": "کوردی"
   },
   {
+   "id": "ku:7",
+   "name": "Afarin TV",
+   "nameEn": "Afarin TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:8",
+   "name": "Al Iraqia Kurdish",
+   "nameEn": "Al Iraqia Kurdish",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:9",
+   "name": "Amozhgary TV",
+   "nameEn": "Amozhgary TV",
+   "logo": "",
+   "cats": [
+    "religious"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://app-live.org/live/3268334b/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:10",
+   "name": "Avar TV",
+   "nameEn": "Avar TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://avr.host247.net/live/AvarTv/playlist.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:5",
+   "name": "Channel8",
+   "nameEn": "Channel8",
+   "logo": "",
+   "cats": [
+    "news"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:11",
+   "name": "Cira TV",
+   "nameEn": "Cira TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:12",
+   "name": "EmanTv",
+   "nameEn": "EmanTv",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://avr.host247.net/live/emantv/playlist.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:13",
+   "name": "FarmodaTV",
+   "nameEn": "FarmodaTV",
+   "logo": "",
+   "cats": [
+    "religious"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://avr.host247.net/live/FarmodaTV/playlist.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:14",
+   "name": "Ilke TV",
+   "nameEn": "Ilke TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://stream.ilketv.com.tr/hls/ilkecanli.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:15",
+   "name": "Jin TV",
+   "nameEn": "Jin TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://live.jintv.org/medialive/jintv.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:16",
+   "name": "Komala TV",
+   "nameEn": "Komala TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://komhls.wns.live/hls/stream.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:4",
+   "name": "Kurd Channel",
+   "nameEn": "Kurd Channel",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://kurdchhls.wns.live/hls/stream.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
    "id": "fa:772",
    "name": "KurdSat News TV",
    "nameEn": "KurdSat News TV",
@@ -10201,6 +10569,158 @@
    "countryFa": "کوردی"
   },
   {
+   "id": "ku:1",
+   "name": "Kurdistan TV",
+   "nameEn": "Kurdistan TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:3",
+   "name": "Kurdsat",
+   "nameEn": "Kurdsat",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:17",
+   "name": "Mixkurdy",
+   "nameEn": "Mixkurdy",
+   "logo": "",
+   "cats": [
+    "music"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://avr.host247.net/live/Mix-kurdy/playlist.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:18",
+   "name": "Payam TV",
+   "nameEn": "Payam TV",
+   "logo": "",
+   "cats": [
+    "news"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:19",
+   "name": "Rojava TV",
+   "nameEn": "Rojava TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:2",
+   "name": "Rudaw TV",
+   "nameEn": "Rudaw TV",
+   "logo": "",
+   "cats": [
+    "news"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:20",
+   "name": "Sercem TV",
+   "nameEn": "Sercem TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://canli.sercemtv.com.tr/hls/0/stream.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:21",
+   "name": "Sterk TV",
+   "nameEn": "Sterk TV",
+   "logo": "",
+   "cats": [
+    "news"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://hlspackager.akamaized.net/live/DB/STERK_TV/HLS/STERK_TV.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
    "id": "fa:732",
    "name": "TRT KURDI",
    "nameEn": "TRT KURDI",
@@ -10212,6 +10732,44 @@
     {
      "title": "سرور 1",
      "url": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:22",
+   "name": "Waar TV",
+   "nameEn": "Waar TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": true,
+   "country": "ku",
+   "countryFa": "کوردی"
+  },
+  {
+   "id": "ku:6",
+   "name": "Zarok TV",
+   "nameEn": "Zarok TV",
+   "logo": "",
+   "cats": [
+    "general"
+   ],
+   "sources": [
+    {
+     "title": "سرور 1",
+     "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -10665,25 +11223,6 @@
    "countryFa": "آمریکا"
   },
   {
-   "id": "BeINSportsUSA.us",
-   "name": "بین اسپورت آمریکا",
-   "nameEn": "beIN Sports USA",
-   "logo": "data/logos/BeINSportsUSA_us.png",
-   "cats": [
-    "sports"
-   ],
-   "sources": [
-    {
-     "title": "سرور اصلی",
-     "url": "https://tvsen6.aynaott.com/beinsports/index.m3u8"
-    }
-   ],
-   "vpn": false,
-   "fa": false,
-   "country": "us",
-   "countryFa": "آمریکا"
-  },
-  {
    "id": "beINSPORTSXTRA.us",
    "name": "بین اسپورت اکسترا",
    "nameEn": "beIN SPORTS XTRA",
@@ -10694,7 +11233,7 @@
    "sources": [
     {
      "title": "سرور اصلی",
-     "url": "https://bein-xtra-bein.amagi.tv/playlist.m3u8"
+     "url": "https://bein-xtra-bein.amagi.tv/playlistR720P.m3u8"
     }
    ],
    "vpn": false,
@@ -11061,7 +11600,8 @@
    "vpn": true,
    "fa": false,
    "country": "tr",
-   "countryFa": "ترکیه"
+   "countryFa": "ترکیه",
+   "geo": "TR"
   },
   {
    "id": "c:849",
@@ -11080,7 +11620,8 @@
    "vpn": true,
    "fa": false,
    "country": "tr",
-   "countryFa": "ترکیه"
+   "countryFa": "ترکیه",
+   "geo": "TR"
   },
   {
    "id": "fa:420",
@@ -11732,7 +12273,7 @@
    ],
    "sources": [
     {
-     "title": "سرورمناسب ایران۱",
+     "title": "سرور مناسب ایران ۲",
      "url": "https://cp12.adabmedia.com/hls/mbpersia/stream.m3u8"
     },
     {
@@ -11740,12 +12281,16 @@
      "url": "https://hls.mbcpersia.live/hls/stream.m3u8"
     },
     {
-     "title": "سرورمناسب ایران۲",
-     "url": "http://46.245.122.7:8080/hls/mbpersia/stream.m3u8"
+     "title": "سرورمناسب ایران۱",
+     "url": "https://cp13.adabmedia.com/hls/mbpersia/stream.m3u8"
     },
     {
      "title": "سرور ایران",
      "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8"
+    },
+    {
+     "title": "سرورمناسب ایران۲",
+     "url": "http://46.245.122.7:8080/hls/mbpersia/stream.m3u8"
     }
    ],
    "vpn": false,
@@ -11770,7 +12315,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE-AT-CH"
   },
   {
    "id": "c:147",
@@ -11789,7 +12335,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:148",
@@ -11805,7 +12352,7 @@
      "url": "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8"
     }
    ],
-   "vpn": true,
+   "vpn": false,
    "fa": false,
    "country": "de",
    "countryFa": "آلمان"
@@ -11827,7 +12374,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:160",
@@ -11846,7 +12394,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:149",
@@ -11922,7 +12471,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:152",
@@ -11941,7 +12491,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:162",
@@ -11960,7 +12511,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:163",
@@ -11979,7 +12531,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:164",
@@ -11998,7 +12551,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:165",
@@ -12017,7 +12571,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:176",
@@ -12055,7 +12610,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:167",
@@ -12074,7 +12630,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:168",
@@ -12093,7 +12650,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:153",
@@ -12112,7 +12670,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:154",
@@ -12150,7 +12709,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:171",
@@ -12169,7 +12729,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:169",
@@ -12188,7 +12749,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:172",
@@ -12207,7 +12769,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:173",
@@ -12226,7 +12789,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:174",
@@ -12245,7 +12809,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:155",
@@ -12283,7 +12848,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:156",
@@ -12321,7 +12887,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "c:158",
@@ -12340,7 +12907,8 @@
    "vpn": true,
    "fa": false,
    "country": "de",
-   "countryFa": "آلمان"
+   "countryFa": "آلمان",
+   "geo": "DE"
   },
   {
    "id": "ARD.de",
@@ -12562,7 +13130,7 @@
      "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?end=END&start=LIVE"
     }
    ],
-   "vpn": true,
+   "vpn": false,
    "fa": false,
    "country": "fr",
    "countryFa": "فرانسه"
@@ -12619,7 +13187,7 @@
      "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(europe)/index.m3u8"
     }
    ],
-   "vpn": true,
+   "vpn": false,
    "fa": false,
    "country": "fr",
    "countryFa": "فرانسه"
@@ -12638,7 +13206,7 @@
      "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(fbs)/index.m3u8"
     }
    ],
-   "vpn": true,
+   "vpn": false,
    "fa": false,
    "country": "fr",
    "countryFa": "فرانسه"
@@ -12968,7 +13536,8 @@
    "vpn": true,
    "fa": false,
    "country": "at",
-   "countryFa": "اتریش"
+   "countryFa": "اتریش",
+   "geo": "AT"
   },
   {
    "id": "c:41",
@@ -13117,10 +13686,11 @@
      "url": "https://dce3793146fef017.mediapackage.us-west-2.amazonaws.com/out/v1/55cdf73af7894775ba6de8f57482b66a/CMAF_HLS/index.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:17",
@@ -13136,10 +13706,11 @@
      "url": "https://i.mjh.nz/.r/10-nsw.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:21",
@@ -13155,10 +13726,11 @@
      "url": "https://i.mjh.nz/.r/10peach-nsw.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:23",
@@ -13177,7 +13749,8 @@
    "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:34",
@@ -13193,10 +13766,11 @@
      "url": "https://i.mjh.nz/.r/7flix-syd.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:33",
@@ -13212,10 +13786,11 @@
      "url": "https://i.mjh.nz/.r/7mate-syd.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:32",
@@ -13231,10 +13806,11 @@
      "url": "https://i.mjh.nz/.r/7two-syd.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:1222",
@@ -13250,10 +13826,11 @@
      "url": "https://i.mjh.nz/.r/gem-nsw.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:1223",
@@ -13270,10 +13847,11 @@
      "url": "https://i.mjh.nz/.r/go-nsw.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:1225",
@@ -13289,10 +13867,11 @@
      "url": "https://i.mjh.nz/.r/life-nsw.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:1224",
@@ -13308,10 +13887,11 @@
      "url": "https://i.mjh.nz/.r/rush-nsw.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:18",
@@ -13327,10 +13907,11 @@
      "url": "https://c.mjh.nz/abc-nsw.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:25",
@@ -13346,10 +13927,11 @@
      "url": "https://c.mjh.nz/abc-kids.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:26",
@@ -13365,10 +13947,11 @@
      "url": "https://c.mjh.nz/abc-me.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:27",
@@ -13425,7 +14008,8 @@
    "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:1221",
@@ -13441,10 +14025,11 @@
      "url": "https://i.mjh.nz/.r/channel-9-nsw.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:19",
@@ -13463,7 +14048,8 @@
    "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:30",
@@ -13482,7 +14068,8 @@
    "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:28",
@@ -13501,7 +14088,8 @@
    "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:29",
@@ -13520,7 +14108,8 @@
    "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:20",
@@ -13536,10 +14125,11 @@
      "url": "https://i.mjh.nz/.r/seven-syd.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "au",
-   "countryFa": "استرالیا"
+   "countryFa": "استرالیا",
+   "geo": "AU"
   },
   {
    "id": "c:24",
@@ -13593,10 +14183,11 @@
      "url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:828",
@@ -13672,7 +14263,8 @@
    "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:829",
@@ -13748,7 +14340,8 @@
    "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:825",
@@ -13805,7 +14398,8 @@
    "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:819",
@@ -13843,7 +14437,8 @@
    "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:832",
@@ -13862,7 +14457,8 @@
    "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:807",
@@ -13878,10 +14474,11 @@
      "url": "https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:836",
@@ -13935,10 +14532,11 @@
      "url": "https://rtvelivestream.rtve.es/rtvesec/la2/la2_main_dvr.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:838",
@@ -14072,7 +14670,8 @@
    "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:821",
@@ -14111,7 +14710,8 @@
    "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:812",
@@ -14146,10 +14746,11 @@
      "url": "https://rtvelivestream.rtve.es/rtvesec/clan/clan_main_dvr.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "c:818",
@@ -14184,10 +14785,11 @@
      "url": "https://rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "es",
-   "countryFa": "اسپانیا"
+   "countryFa": "اسپانیا",
+   "geo": "ES"
   },
   {
    "id": "RealMadridTV.es",
@@ -14625,7 +15227,8 @@
    "vpn": true,
    "fa": false,
    "country": "eg",
-   "countryFa": "مصر"
+   "countryFa": "مصر",
+   "geo": "MENA"
   },
   {
    "id": "c:104",
@@ -14914,7 +15517,8 @@
    "vpn": true,
    "fa": false,
    "country": "ca",
-   "countryFa": "کانادا"
+   "countryFa": "کانادا",
+   "geo": "CA"
   },
   {
    "id": "c:68",
@@ -14987,10 +15591,11 @@
      "url": "https://amdici.akamaized.net/hls/live/873426/ICI-Live-Stream/master.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "ca",
-   "countryFa": "کانادا"
+   "countryFa": "کانادا",
+   "geo": "CA"
   },
   {
    "id": "c:71",
@@ -15006,10 +15611,11 @@
      "url": "https://rcavlive.akamaized.net/hls/live/704025/xcanrdi/master.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "ca",
-   "countryFa": "کانادا"
+   "countryFa": "کانادا",
+   "geo": "CA"
   },
   {
    "id": "c:72",
@@ -15028,7 +15634,8 @@
    "vpn": true,
    "fa": false,
    "country": "ca",
-   "countryFa": "کانادا"
+   "countryFa": "کانادا",
+   "geo": "CA"
   },
   {
    "id": "c:74",
@@ -15066,7 +15673,8 @@
    "vpn": true,
    "fa": false,
    "country": "ca",
-   "countryFa": "کانادا"
+   "countryFa": "کانادا",
+   "geo": "CA"
   },
   {
    "id": "c:1233",
@@ -15393,7 +16001,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "c:873",
@@ -15412,7 +16021,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "c:888",
@@ -15450,7 +16060,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "c:889",
@@ -15469,7 +16080,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "c:900",
@@ -15564,7 +16176,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "c:876",
@@ -15583,7 +16196,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "c:870",
@@ -15602,7 +16216,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "x:13",
@@ -15773,7 +16388,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "x:17",
@@ -15811,7 +16427,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "x:18",
@@ -16014,7 +16631,7 @@
    "sources": [
     {
      "title": "سرور اصلی",
-     "url": "https://barinaslive1.boldmss.com/ESPN_3/ESPN_3.isml/ESPN_3.m3u8"
+     "url": "http://38.250.174.39:8199/play/a01l/index.m3u8"
     }
    ],
    "vpn": false,
@@ -16033,7 +16650,7 @@
    "sources": [
     {
      "title": "سرور اصلی",
-     "url": "https://barinaslive1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8"
+     "url": "http://38.250.174.39:8199/play/a03i/index.m3u8"
     }
    ],
    "vpn": false,
@@ -16052,7 +16669,7 @@
    "sources": [
     {
      "title": "سرور اصلی",
-     "url": "https://barinaslive1.boldmss.com/ESPN_5/ESPN_5.isml/ESPN_5.m3u8"
+     "url": "http://181.78.12.119:16123/play/ch19/index.m3u8"
     }
    ],
    "vpn": false,
@@ -16071,7 +16688,7 @@
    "sources": [
     {
      "title": "سرور اصلی",
-     "url": "https://barinaslive1.boldmss.com/ESPN_6/ESPN_6.isml/ESPN_6.m3u8"
+     "url": "http://38.250.174.39:8199/play/a01a/index.m3u8"
     }
    ],
    "vpn": false,
@@ -16207,10 +16824,11 @@
      "url": "https://vip-acasatv.online:25463/lrZuGxAuP3/6782859900/5449.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "RO"
   },
   {
    "id": "x:36",
@@ -16910,10 +17528,11 @@
      "url": "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "JO"
   },
   {
    "id": "x:65",
@@ -17193,6 +17812,10 @@
     {
      "title": "سرور اصلی",
      "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008"
+    },
+    {
+     "title": "سرور ۲",
+     "url": "https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8"
     }
    ],
    "vpn": false,
@@ -17328,10 +17951,11 @@
      "url": "https://test02.mdn.ors.at/orf/orfs/qxa/manifest.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "AT"
   },
   {
    "id": "x:http:ovacion-tv",
@@ -17826,7 +18450,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "MENA"
   },
   {
    "id": "c:787",
@@ -17845,7 +18470,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "MENA"
   },
   {
    "id": "c:788",
@@ -17864,7 +18490,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "MENA"
   },
   {
    "id": "c:790",
@@ -17883,7 +18510,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "MENA"
   },
   {
    "id": "c:789",
@@ -17902,7 +18530,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "MENA"
   },
   {
    "id": "c:792",
@@ -17921,7 +18550,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "MENA"
   },
   {
    "id": "c:1332",
@@ -17959,7 +18589,8 @@
    "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "GB"
   },
   {
    "id": "x:93",
@@ -18070,7 +18701,7 @@
      "url": "https://linear021-gb-hls1-prd-ak.cdn.skycdp.com/Content/HLS_001_hd/Live/channel(skynews)/index_mob.m3u8"
     }
    ],
-   "vpn": true,
+   "vpn": false,
    "fa": false,
    "country": "world",
    "countryFa": "سایر کشورها"
@@ -18374,10 +19005,11 @@
      "url": "http://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "world",
-   "countryFa": "سایر کشورها"
+   "countryFa": "سایر کشورها",
+   "geo": "TR"
   },
   {
    "id": "x:114",
@@ -18923,6 +19555,10 @@
     {
      "title": "سرور اصلی",
      "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8"
+    },
+    {
+     "title": "سرور ۲",
+     "url": "https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8"
     }
    ],
    "vpn": false,
@@ -19104,7 +19740,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:294",
@@ -19123,7 +19760,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:356",
@@ -19389,7 +20027,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:368",
@@ -19617,7 +20256,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:565",
@@ -19712,7 +20352,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:377",
@@ -19769,7 +20410,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:300",
@@ -19788,7 +20430,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:379",
@@ -20282,7 +20925,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:299",
@@ -20529,7 +21173,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:286",
@@ -20548,7 +21193,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:310",
@@ -20567,7 +21213,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:405",
@@ -20681,7 +21328,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:409",
@@ -20947,7 +21595,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:336",
@@ -22350,10 +22999,11 @@
      "url": "https://d3k8wzt41aflvx.cloudfront.net/RAI1/Live.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:282",
@@ -22369,10 +23019,11 @@
      "url": "https://d3k8wzt41aflvx.cloudfront.net/RAI2/Live.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:283",
@@ -22388,10 +23039,11 @@
      "url": "https://d3k8wzt41aflvx.cloudfront.net/RAI3/Live.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:349",
@@ -22410,7 +23062,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:339",
@@ -22521,10 +23174,11 @@
      "url": "https://d3k8wzt41aflvx.cloudfront.net/RaiPremium/Live.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:317",
@@ -22540,10 +23194,11 @@
      "url": "https://d3k8wzt41aflvx.cloudfront.net/RAIScuola/Live.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:314",
@@ -22559,10 +23214,11 @@
      "url": "https://d3k8wzt41aflvx.cloudfront.net/RAIStoria/Live.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:343",
@@ -22676,7 +23332,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:471",
@@ -23018,7 +23675,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:1280",
@@ -23417,7 +24075,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:502",
@@ -24481,7 +25140,8 @@
    "vpn": true,
    "fa": false,
    "country": "it",
-   "countryFa": "ایتالیا"
+   "countryFa": "ایتالیا",
+   "geo": "IT"
   },
   {
    "id": "c:320",
@@ -25277,10 +25937,11 @@
      "url": "https://lb2.pluscdn.pl/ch/1580235/3496/hls/a149fc4b/masterlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pl",
-   "countryFa": "لهستان"
+   "countryFa": "لهستان",
+   "geo": "PL"
   },
   {
    "id": "c:714",
@@ -25429,10 +26090,11 @@
      "url": "https://cdn-s-lb2.pluscdn.pl/lv/1517830/349/hls/f03a76f3/masterlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pl",
-   "countryFa": "لهستان"
+   "countryFa": "لهستان",
+   "geo": "PL"
   },
   {
    "id": "c:722",
@@ -25448,10 +26110,11 @@
      "url": "https://cdn-s-lb2.pluscdn.pl/lv/1511888/322/hls/bd3b0bfe/masterlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pl",
-   "countryFa": "لهستان"
+   "countryFa": "لهستان",
+   "geo": "PL"
   },
   {
    "id": "c:723",
@@ -27707,10 +28370,11 @@
      "url": "https://alphatvlive2.siliconweb.com/alphatvlive/live_abr/playlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "gr",
-   "countryFa": "یونان"
+   "countryFa": "یونان",
+   "geo": "GR"
   },
   {
    "id": "c:197",
@@ -27992,10 +28656,11 @@
      "url": "https://c98db5952cb54b358365984178fb898a.msvdn.net/live/S99841657/NU0xOarAMJ5X/playlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "gr",
-   "countryFa": "یونان"
+   "countryFa": "یونان",
+   "geo": "GR"
   },
   {
    "id": "c:204",
@@ -28125,10 +28790,11 @@
      "url": "http://skai-live.siliconweb.com/media/cambria4/index.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "gr",
-   "countryFa": "یونان"
+   "countryFa": "یونان",
+   "geo": "GR"
   },
   {
    "id": "c:180",
@@ -28679,7 +29345,8 @@
    "vpn": true,
    "fa": false,
    "country": "fi",
-   "countryFa": "فنلاند"
+   "countryFa": "فنلاند",
+   "geo": "FI"
   },
   {
    "id": "c:111",
@@ -28698,7 +29365,8 @@
    "vpn": true,
    "fa": false,
    "country": "fi",
-   "countryFa": "فنلاند"
+   "countryFa": "فنلاند",
+   "geo": "FI"
   },
   {
    "id": "c:113",
@@ -28717,7 +29385,8 @@
    "vpn": true,
    "fa": false,
    "country": "fi",
-   "countryFa": "فنلاند"
+   "countryFa": "فنلاند",
+   "geo": "FI"
   },
   {
    "id": "c:132",
@@ -28736,7 +29405,8 @@
    "vpn": true,
    "fa": false,
    "country": "fi",
-   "countryFa": "فنلاند"
+   "countryFa": "فنلاند",
+   "geo": "FI"
   },
   {
    "id": "c:91",
@@ -28752,10 +29422,11 @@
      "url": "https://origin.dpsgo.com/ssai/event/GI-9cp_bT8KcerLpZwkuhw/master.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:93",
@@ -28771,10 +29442,11 @@
      "url": "https://origin.dpsgo.com/ssai/event/LhHrVtyeQkKZ-Ye_xEU75g/master.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:92",
@@ -28790,10 +29462,11 @@
      "url": "https://origin.dpsgo.com/ssai/event/p4mmBxEzSmKAxY1GusOHrw/master.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:94",
@@ -28809,10 +29482,11 @@
      "url": "https://origin.dpsgo.com/ssai/event/g7_JOM0ORki9SR5RKHe-Kw/master.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:95",
@@ -28828,10 +29502,11 @@
      "url": "https://origin.dpsgo.com/ssai/event/f4TrySe8SoiGF8Lu3EIq1g/master.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:83",
@@ -28850,7 +29525,8 @@
    "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:82",
@@ -28885,10 +29561,11 @@
      "url": "https://redirector.dps.live/hls/13cl/playlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:86",
@@ -28907,7 +29584,8 @@
    "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:88",
@@ -28926,7 +29604,8 @@
    "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:87",
@@ -28945,7 +29624,8 @@
    "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:80",
@@ -28980,10 +29660,11 @@
      "url": "https://unlimited2-cl-isp.dps.live/mega/mega.smil/playlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:81",
@@ -29018,10 +29699,11 @@
      "url": "https://redirector.rudo.video/hls-video/10b92cafdf3646cbc1e727f3dc76863621a327fd/t13/t13.smil/playlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:84",
@@ -29037,7 +29719,7 @@
      "url": "https://mdstrm.com/live-stream-playlist/533adcc949386ce765657d7c.m3u8"
     }
    ],
-   "vpn": true,
+   "vpn": false,
    "fa": false,
    "country": "cl",
    "countryFa": "شیلی"
@@ -29075,10 +29757,11 @@
      "url": "https://mdstrm.com/live-stream-playlist/5653641561b4eba30a7e4929.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "cl",
-   "countryFa": "شیلی"
+   "countryFa": "شیلی",
+   "geo": "CL"
   },
   {
    "id": "c:77",
@@ -29779,10 +30462,11 @@
      "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpacoresHD.smil/playlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pt",
-   "countryFa": "پرتغال"
+   "countryFa": "پرتغال",
+   "geo": "PT"
   },
   {
    "id": "c:1311",
@@ -29798,10 +30482,11 @@
      "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpmadeira.smil/playlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pt",
-   "countryFa": "پرتغال"
+   "countryFa": "پرتغال",
+   "geo": "PT"
   },
   {
    "id": "c:1312",
@@ -29817,10 +30502,11 @@
      "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpmem.smil/playlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pt",
-   "countryFa": "پرتغال"
+   "countryFa": "پرتغال",
+   "geo": "PT"
   },
   {
    "id": "c:1314",
@@ -29893,10 +30579,11 @@
      "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pt",
-   "countryFa": "پرتغال"
+   "countryFa": "پرتغال",
+   "geo": "PT"
   },
   {
    "id": "c:1308",
@@ -29912,10 +30599,11 @@
      "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8?DVR="
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pt",
-   "countryFa": "پرتغال"
+   "countryFa": "پرتغال",
+   "geo": "PT"
   },
   {
    "id": "c:755",
@@ -29931,10 +30619,11 @@
      "url": "https://production-fast-sic.content.okast.tv/fa2e8c4385712f9aa54bbe52b1bd9b6b/channels/d9070446-8448-455e-8075-773b1ba12562/fc831b20-f252-4e7d-8cc5-2d05f4d43c1c/media_.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pt",
-   "countryFa": "پرتغال"
+   "countryFa": "پرتغال",
+   "geo": "PT"
   },
   {
    "id": "c:756",
@@ -29950,10 +30639,11 @@
      "url": "https://raw.githubusercontent.com/thomraider12/canaistvpt/main/m3u8s/tvi.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "pt",
-   "countryFa": "پرتغال"
+   "countryFa": "پرتغال",
+   "geo": "PT"
   },
   {
    "id": "c:992",
@@ -30257,7 +30947,8 @@
    "vpn": true,
    "fa": false,
    "country": "ro",
-   "countryFa": "رومانی"
+   "countryFa": "رومانی",
+   "geo": "RO"
   },
   {
    "id": "c:773",
@@ -30276,7 +30967,8 @@
    "vpn": true,
    "fa": false,
    "country": "ro",
-   "countryFa": "رومانی"
+   "countryFa": "رومانی",
+   "geo": "RO"
   },
   {
    "id": "c:774",
@@ -30295,7 +30987,8 @@
    "vpn": true,
    "fa": false,
    "country": "ro",
-   "countryFa": "رومانی"
+   "countryFa": "رومانی",
+   "geo": "RO"
   },
   {
    "id": "c:780",
@@ -30314,7 +31007,8 @@
    "vpn": true,
    "fa": false,
    "country": "ro",
-   "countryFa": "رومانی"
+   "countryFa": "رومانی",
+   "geo": "RO"
   },
   {
    "id": "c:781",
@@ -30333,7 +31027,8 @@
    "vpn": true,
    "fa": false,
    "country": "ro",
-   "countryFa": "رومانی"
+   "countryFa": "رومانی",
+   "geo": "RO"
   },
   {
    "id": "c:775",
@@ -30352,7 +31047,8 @@
    "vpn": true,
    "fa": false,
    "country": "ro",
-   "countryFa": "رومانی"
+   "countryFa": "رومانی",
+   "geo": "RO"
   },
   {
    "id": "c:776",
@@ -30368,7 +31064,7 @@
      "url": "https://tvr-international.lg.mncdn.com/tvrinternational/smil:tvrinternational.smil/playlist.m3u8"
     }
    ],
-   "vpn": true,
+   "vpn": false,
    "fa": false,
    "country": "ro",
    "countryFa": "رومانی"
@@ -30390,7 +31086,8 @@
    "vpn": true,
    "fa": false,
    "country": "ro",
-   "countryFa": "رومانی"
+   "countryFa": "رومانی",
+   "geo": "RO"
   },
   {
    "id": "c:783",
@@ -30409,7 +31106,8 @@
    "vpn": true,
    "fa": false,
    "country": "ro",
-   "countryFa": "رومانی"
+   "countryFa": "رومانی",
+   "geo": "RO"
   },
   {
    "id": "c:778",
@@ -31281,10 +31979,11 @@
      "url": "https://live.rte.ie/live/a/channel1/channel1.isml/channel1.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "ie",
-   "countryFa": "ایرلند"
+   "countryFa": "ایرلند",
+   "geo": "IE"
   },
   {
    "id": "c:271",
@@ -31300,10 +31999,11 @@
      "url": "https://live.rte.ie/live/a/channel2/channel2.isml/channel2.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "ie",
-   "countryFa": "ایرلند"
+   "countryFa": "ایرلند",
+   "geo": "IE"
   },
   {
    "id": "c:268",
@@ -31338,10 +32038,11 @@
      "url": "http://live-virginmedia.simplestreamcdn.com/s3/rewrite/virgin_one/index.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "ie",
-   "countryFa": "ایرلند"
+   "countryFa": "ایرلند",
+   "geo": "IE"
   },
   {
    "id": "c:273",
@@ -31357,10 +32058,11 @@
      "url": "http://live-virginmedia.simplestreamcdn.com/s3/rewrite/virgin_two/index.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "ie",
-   "countryFa": "ایرلند"
+   "countryFa": "ایرلند",
+   "geo": "IE"
   },
   {
    "id": "c:274",
@@ -31376,10 +32078,11 @@
      "url": "http://live-virginmedia.simplestreamcdn.com/s3/rewrite/virgin_three/index.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "ie",
-   "countryFa": "ایرلند"
+   "countryFa": "ایرلند",
+   "geo": "IE"
   },
   {
    "id": "c:275",
@@ -31395,10 +32098,11 @@
      "url": "http://live-virginmedia.simplestreamcdn.com/s3/rewrite/virgin_four/index.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "ie",
-   "countryFa": "ایرلند"
+   "countryFa": "ایرلند",
+   "geo": "IE"
   },
   {
    "id": "c:605",
@@ -31509,10 +32213,11 @@
      "url": "https://channel01-onlymex.akamaized.net/hls/live/2022749/event01/index.m3u8"
     }
    ],
-   "vpn": false,
+   "vpn": true,
    "fa": false,
    "country": "mx",
-   "countryFa": "مکزیک"
+   "countryFa": "مکزیک",
+   "geo": "MX"
   },
   {
    "id": "c:609",
@@ -35518,7 +36223,7 @@
      "url": "https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8"
     }
    ],
-   "vpn": true,
+   "vpn": false,
    "fa": false,
    "country": "be",
    "countryFa": "بلژیک"
@@ -36129,7 +36834,8 @@
    "vpn": true,
    "fa": false,
    "country": "no",
-   "countryFa": "نروژ"
+   "countryFa": "نروژ",
+   "geo": "NO"
   },
   {
    "id": "c:688",
@@ -36148,7 +36854,8 @@
    "vpn": true,
    "fa": false,
    "country": "no",
-   "countryFa": "نروژ"
+   "countryFa": "نروژ",
+   "geo": "NO"
   },
   {
    "id": "c:689",
@@ -36167,7 +36874,8 @@
    "vpn": true,
    "fa": false,
    "country": "no",
-   "countryFa": "نروژ"
+   "countryFa": "نروژ",
+   "geo": "NO"
   },
   {
    "id": "c:690",
@@ -36186,7 +36894,8 @@
    "vpn": true,
    "fa": false,
    "country": "no",
-   "countryFa": "نروژ"
+   "countryFa": "نروژ",
+   "geo": "NO"
   },
   {
    "id": "c:1125",
@@ -39374,422 +40083,848 @@
    "countryFa": "گینهٔ استوایی"
   },
   {
-   "id": "ku:1",
-   "name": "Kurdistan TV",
-   "nameEn": "Kurdistan TV",
-   "logo": "",
-   "cats": [
-    "general"
-   ],
-   "sources": [
-    {
-     "title": "سرور 1",
-     "url": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8"
-    }
-   ],
-   "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
-  },
-  {
-   "id": "ku:2",
-   "name": "Rudaw TV",
-   "nameEn": "Rudaw TV",
-   "logo": "",
+   "id": "x:fa:126",
+   "name": "کانال یک",
+   "nameEn": "Channel One",
+   "logo": "https://ch1.cc/wp-content/uploads/2026/02/logo1-2.png",
    "cats": [
     "news"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8"
+     "title": "سرور اصلی",
+     "url": "https://noir-relay.babakzangenemohebi.workers.dev/hls?url=https%3A%2F%2Flivestream.5centscdn.com%2Fchannelonehd%2F0d0dd9d8b4933ea5f0a3a9495707c004.sdp%2Fplaylist.m3u8"
     }
    ],
    "vpn": false,
    "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "country": "fa",
+   "countryFa": "فارسی"
   },
   {
-   "id": "ku:3",
-   "name": "Kurdsat",
-   "nameEn": "Kurdsat",
+   "id": "x:161",
+   "name": "ESPN Latin America",
+   "nameEn": "ESPN Latin America",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://181.78.211.244:8005/play/a08q/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:4",
-   "name": "Kurd Channel",
-   "nameEn": "Kurd Channel",
+   "id": "x:162",
+   "name": "ESPN 2 Latin America",
+   "nameEn": "ESPN 2 Latin America",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://kurdchhls.wns.live/hls/stream.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://38.211.118.56:50002/play/a0fa/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:5",
-   "name": "Channel8",
-   "nameEn": "Channel8",
+   "id": "x:163",
+   "name": "Movistar Deportes",
+   "nameEn": "Movistar Deportes",
    "logo": "",
    "cats": [
-    "news"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://186.33.57.100:8000/play/a2m7/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:6",
-   "name": "Zarok TV",
-   "nameEn": "Zarok TV",
+   "id": "x:164",
+   "name": "Movistar Plus",
+   "nameEn": "Movistar Plus",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://190.108.91.206:9050/play/a0bb/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:7",
-   "name": "Afarin TV",
-   "nameEn": "Afarin TV",
+   "id": "x:165",
+   "name": "beIN Sports English 1",
+   "nameEn": "beIN Sports English 1",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://27.124.71.27/beIN_Sports_1/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:8",
-   "name": "Al Iraqia Kurdish",
-   "nameEn": "Al Iraqia Kurdish",
+   "id": "x:166",
+   "name": "beIN Sports English 2",
+   "nameEn": "beIN Sports English 2",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://27.124.71.27/beIN_Sports_2/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:9",
-   "name": "Amozhgary TV",
-   "nameEn": "Amozhgary TV",
+   "id": "x:167",
+   "name": "beIN Sports English 3",
+   "nameEn": "beIN Sports English 3",
    "logo": "",
    "cats": [
-    "religious"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://app-live.org/live/3268334b/index.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://27.124.71.27/beIN_Sports_3/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:10",
-   "name": "Avar TV",
-   "nameEn": "Avar TV",
+   "id": "x:168",
+   "name": "ESPN US",
+   "nameEn": "ESPN US",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://avr.host247.net/live/AvarTv/playlist.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://181.78.197.59:8000/play/a07z/index.m3u8"
+    },
+    {
+     "title": "سرور 2",
+     "url": "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:11",
-   "name": "Cira TV",
-   "nameEn": "Cira TV",
+   "id": "x:169",
+   "name": "ESPN2 US",
+   "nameEn": "ESPN2 US",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:12",
-   "name": "EmanTv",
-   "nameEn": "EmanTv",
+   "id": "x:170",
+   "name": "ESPNU",
+   "nameEn": "ESPNU",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://avr.host247.net/live/emantv/playlist.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:13",
-   "name": "FarmodaTV",
-   "nameEn": "FarmodaTV",
+   "id": "x:171",
+   "name": "ESPN 3 US",
+   "nameEn": "ESPN 3 US",
    "logo": "",
    "cats": [
-    "religious"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://avr.host247.net/live/FarmodaTV/playlist.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://181.78.197.59:8000/play/a081/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:14",
-   "name": "Ilke TV",
-   "nameEn": "Ilke TV",
+   "id": "x:172",
+   "name": "SEC Network",
+   "nameEn": "SEC Network",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://stream.ilketv.com.tr/hls/ilkecanli.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://23.237.104.106:8080/USA_SEC_NETWORK/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:15",
-   "name": "Jin TV",
-   "nameEn": "Jin TV",
+   "id": "x:173",
+   "name": "DAZN 1",
+   "nameEn": "DAZN 1",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://live.jintv.org/medialive/jintv.m3u8"
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/738145830.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:16",
-   "name": "Komala TV",
-   "nameEn": "Komala TV",
+   "id": "x:174",
+   "name": "DAZN 2",
+   "nameEn": "DAZN 2",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://komhls.wns.live/hls/stream.m3u8"
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/1389052779.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:17",
-   "name": "Mixkurdy",
-   "nameEn": "Mixkurdy",
+   "id": "x:175",
+   "name": "DAZN 3 (Portugal)",
+   "nameEn": "DAZN 3 (Portugal)",
    "logo": "",
    "cats": [
-    "music"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://avr.host247.net/live/Mix-kurdy/playlist.m3u8"
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/1810812136.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:18",
-   "name": "Payam TV",
-   "nameEn": "Payam TV",
+   "id": "x:176",
+   "name": "DAZN 3 (France)",
+   "nameEn": "DAZN 3 (France)",
    "logo": "",
    "cats": [
-    "news"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8"
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/121276413.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:19",
-   "name": "Rojava TV",
-   "nameEn": "Rojava TV",
+   "id": "x:177",
+   "name": "DAZN 3 (Germany)",
+   "nameEn": "DAZN 3 (Germany)",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8"
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/832542472.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:20",
-   "name": "Sercem TV",
-   "nameEn": "Sercem TV",
+   "id": "x:178",
+   "name": "Eurosport 1",
+   "nameEn": "Eurosport 1",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://canli.sercemtv.com.tr/hls/0/stream.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://90.183.52.46:4000/play/a06v/index.m3u8"
+    },
+    {
+     "title": "سرور 2",
+     "url": "https://vavoo.alwaysdata.net/resolver.php?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F207886293750ec015d3e85"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:21",
-   "name": "Sterk TV",
-   "nameEn": "Sterk TV",
+   "id": "x:179",
+   "name": "Eurosport 2",
+   "nameEn": "Eurosport 2",
    "logo": "",
    "cats": [
-    "news"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://hlspackager.akamaized.net/live/DB/STERK_TV/HLS/STERK_TV.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://46.244.99.71:8181/stream/74/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   },
   {
-   "id": "ku:22",
-   "name": "Waar TV",
-   "nameEn": "Waar TV",
+   "id": "x:180",
+   "name": "Fox Sports 1",
+   "nameEn": "Fox Sports 1",
    "logo": "",
    "cats": [
-    "general"
+    "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
-     "url": "https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8"
+     "title": "سرور اصلی",
+     "url": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8"
     }
    ],
    "vpn": false,
-   "fa": true,
-   "country": "ku",
-   "countryFa": "کوردی"
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:181",
+   "name": "Fox Deportes",
+   "nameEn": "Fox Deportes",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://live-manifest.production-public.tubi.io/live/d906efca-1302-4e29-b0d9-9a1d7a305d69/playlist.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:182",
+   "name": "TNT Sports 1",
+   "nameEn": "TNT Sports 1",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/3640268356.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:183",
+   "name": "TNT Sports 2",
+   "nameEn": "TNT Sports 2",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/2673503380.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:184",
+   "name": "TNT Sports 3",
+   "nameEn": "TNT Sports 3",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/2721727780.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:185",
+   "name": "TNT Sports 4",
+   "nameEn": "TNT Sports 4",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/270178612.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:186",
+   "name": "Willow TV",
+   "nameEn": "Willow TV",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://d36r8jifhgsk5j.cloudfront.net/Willow_TV1080p.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:187",
+   "name": "Setanta Sports 2",
+   "nameEn": "Setanta Sports 2",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://85.117.61.84/setanta2/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:188",
+   "name": "Setanta Sports 3",
+   "nameEn": "Setanta Sports 3",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://85.117.61.84/setanta3/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:189",
+   "name": "Arena Sport 1",
+   "nameEn": "Arena Sport 1",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/2389983617.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:190",
+   "name": "Arena Sport 2",
+   "nameEn": "Arena Sport 2",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/3086581060.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:191",
+   "name": "Arena Sport 3",
+   "nameEn": "Arena Sport 3",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/2692901127.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:192",
+   "name": "Arena Sport 4",
+   "nameEn": "Arena Sport 4",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/3303212238.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:193",
+   "name": "Sport TV 1",
+   "nameEn": "Sport TV 1",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/3428940222.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:194",
+   "name": "Sport TV 2",
+   "nameEn": "Sport TV 2",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/2344682350.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:195",
+   "name": "Sport TV 4",
+   "nameEn": "Sport TV 4",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/75626190.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:196",
+   "name": "Sport TV 5",
+   "nameEn": "Sport TV 5",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/971104126.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:197",
+   "name": "Eleven Sports 1",
+   "nameEn": "Eleven Sports 1",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://92.114.85.87:8002/play/a00e/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:198",
+   "name": "Eleven Sports 2",
+   "nameEn": "Eleven Sports 2",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://92.114.85.87:8002/play/a00f/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:199",
+   "name": "CBS Sports HQ",
+   "nameEn": "CBS Sports HQ",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://propee33f9c2.airspace-cdn.cbsivideo.com/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:200",
+   "name": "NFL Network",
+   "nameEn": "NFL Network",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://vavoo.to/live2/play3/1433631141.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:201",
+   "name": "NBA TV",
+   "nameEn": "NBA TV",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "http://23.237.104.106:8080/USA_NBA/index.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:202",
+   "name": "NHL Network",
+   "nameEn": "NHL Network",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://nhl-firetv.amagi.tv/playlist.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
+  },
+  {
+   "id": "x:203",
+   "name": "Golf Channel",
+   "nameEn": "Golf Channel",
+   "logo": "",
+   "cats": [
+    "sports"
+   ],
+   "sources": [
+    {
+     "title": "سرور اصلی",
+     "url": "https://dash4.antik.sk/live/test_golf_channel/playlist.m3u8"
+    }
+   ],
+   "vpn": false,
+   "fa": false,
+   "country": "world",
+   "countryFa": "سایر کشورها"
   }
  ]
 }

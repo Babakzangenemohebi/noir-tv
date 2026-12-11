@@ -36,6 +36,39 @@
     other: 'سایر',
   };
 
+  /* Region lock («قفل منطقه‌ای»): the country (or region) whose IP the channel's
+     official stream probably opens with. Set from research (2026-12-11) on the
+     official stream, not the mirror — a mirror may play from anywhere even when
+     the official stream is locked, and vice versa, so the badge says «احتمالاً».
+     Stored as `geo` on the channel (ISO code, or MENA / DE-AT-CH where one
+     country does not fit). Only HIGH-confidence rows are badged; MEDIUM rows
+     (subscription + geo, or platform inference) are not. */
+  const GEO_LABELS = {
+    GB: 'فقط بریتانیا',
+    DE: 'فقط آلمان',
+    'DE-AT-CH': 'فقط آلمان، اتریش، سوئیس',
+    IT: 'فقط ایتالیا',
+    ES: 'فقط اسپانیا',
+    AU: 'فقط استرالیا',
+    CA: 'فقط کانادا',
+    IE: 'فقط ایرلند',
+    PT: 'فقط پرتغال',
+    RO: 'فقط رومانی',
+    GR: 'فقط یونان',
+    CL: 'فقط شیلی',
+    FI: 'فقط فنلاند',
+    AT: 'فقط اتریش',
+    NO: 'فقط نروژ',
+    PL: 'فقط لهستان',
+    TR: 'فقط ترکیه',
+    MX: 'فقط مکزیک',
+    MENA: 'فقط خاورمیانه',
+    JO: 'فقط اردن',
+  };
+  function geoLabel(code) {
+    return (typeof code === 'string' && GEO_LABELS[code]) || null;
+  }
+
   const CAT_ORDER = [
     'general',
     'movies',
@@ -881,6 +914,14 @@
       vpn.textContent = 'VPN';
       vpn.title = 'نیازمند فیلترشکن (VPN)';
       meta.appendChild(vpn);
+    }
+    const geo = geoLabel(ch.geo);
+    if (geo) {
+      const geoBadge = document.createElement('span');
+      geoBadge.className = 'geo-badge';
+      geoBadge.textContent = `🔒 ${geo}`;
+      geoBadge.title = `قفل منطقه‌ای — احتمالاً با آی‌پی ${geo} باز می‌شود`;
+      meta.appendChild(geoBadge);
     }
     info.appendChild(meta);
     card.appendChild(info);
@@ -5575,8 +5616,9 @@
       return;
     }
     document.getElementById('player-title').textContent = ch.name;
+    const geo = geoLabel(ch.geo);
     document.getElementById('player-subtitle').textContent =
-      `${src.title || 'سرور اصلی'} (${toFaDigits(idx + 1)} از ${toFaDigits(ch.sources.length)})${isRelay ? ' • رله' + (relayIdx >= 0 ? ' ' + toFaDigits(relayIdx + 1) : '') : ''}${ch.vpn ? ' • نیازمند VPN' : ''}`;
+      `${src.title || 'سرور اصلی'} (${toFaDigits(idx + 1)} از ${toFaDigits(ch.sources.length)})${isRelay ? ' • رله' + (relayIdx >= 0 ? ' ' + toFaDigits(relayIdx + 1) : '') : ''}${ch.vpn ? ' • نیازمند VPN' : ''}${geo ? ` • 🔒 ${geo}` : ''}`;
 
     destroyHlsInstance();
     const video = document.getElementById('noir-video');
