@@ -19,6 +19,7 @@
     workingSrc: 'noirtv:workingSrc',
     ytAuth: 'noirtv:ytAuth',
     ytRelay: 'noirtv:ytRelay', // YouTube relay pick: -1 = auto race, else relay index
+    tvRelay: 'noirtv:tvRelay', // TV relay pick: -1 = auto (direct, then relay race), -2 = direct only, else relay index
     ytLastRelay: 'noirtv:ytLastRelay', // last relay that delivered a YouTube fragment { idx, at }
   };
 
@@ -202,6 +203,7 @@
     playerQuality: -1, // -1 = auto (hls.js), otherwise an hls level index
     playerLevels: [], // [{ level, index }] deduped by height, desc
     playerMenuKind: null, // 'quality' | 'source' | 'relay' | null
+    playerTvRelay: -1, // TV relay pick: -1 = auto (direct, then relay race), -2 = direct only, else relay index
   };
 
   /* ------------------------------------------------------------------------
@@ -395,6 +397,7 @@
     state.workingSources = readStorage(STORAGE_KEYS.workingSrc, {});
     state.ytAuth = readStorage(STORAGE_KEYS.ytAuth, null);
     state.ytRelaySel = readStorage(STORAGE_KEYS.ytRelay, -1);
+    state.playerTvRelay = readStorage(STORAGE_KEYS.tvRelay, -1);
   }
 
   function saveFavChannels() {
@@ -2005,6 +2008,39 @@
     showPlayerControls();
     if (changed && state.playerMode === 'yt' && state.playerItem) {
       openYtPlayer(state.playerItem);
+    }
+  }
+
+  /* The TV relay pick (-1 = auto, -2 = direct only, else relay index).
+     A stored index that no longer exists falls back to auto. */
+  function tvSelectedRelay() {
+    const sel = Number(state.playerTvRelay);
+    if (sel === -2) return -2;
+    if (!Number.isInteger(sel) || sel < 0) return -1;
+    return sel < ytRelays().length ? sel : -1;
+  }
+
+  /* Label on the player's relay button while a TV channel is playing. */
+  function tvRelayBtnLabel() {
+    const sel = tvSelectedRelay();
+    if (sel >= 0) return `رله: ${ytRelayLabel(sel)}`;
+    if (sel === -2) return 'رله: مستقیم';
+    return 'رله: خودکار';
+  }
+
+  /* Pick a relay from the player menu and restart the current TV channel
+     through it. -1 = auto (direct first, then relay race), -2 = direct
+     only, 0+ = that relay alone («پخش با رله اختصاصی»). */
+  function pickTvRelay(idx) {
+    const changed = tvSelectedRelay() !== idx;
+    state.playerTvRelay = idx;
+    writeStorage(STORAGE_KEYS.tvRelay, idx);
+    const relayBtn = document.getElementById('ctrl-relay');
+    if (relayBtn) relayBtn.textContent = tvRelayBtnLabel();
+    closePlayerMenu();
+    showPlayerControls();
+    if (changed && state.playerMode === 'tv' && state.playerItem) {
+      loadTvSource(state.playerSourceIdx);
     }
   }
 
@@ -5262,6 +5298,35 @@
     }
     itemsEl.innerHTML = '';
     if (kind === 'relay') {
+      if (state.playerMode === 'tv') {
+        // «پخش با رله اختصاصی»: auto (direct, then relay race), direct
+        // only, or one pinned relay for a channel that will not play direct.
+        titleEl.textContent = 'پخش با رله اختصاصی';
+        const autoBtn = document.createElement('button');
+        autoBtn.type = 'button';
+        autoBtn.className = 'player-menu-item' + (tvSelectedRelay() === -1 ? ' is-active' : '');
+        autoBtn.innerHTML = '<span>خودکار</span><span class="player-menu-sub">اول مستقیم، بعد مسابقهٔ رله‌ها</span>';
+        autoBtn.addEventListener('click', () => pickTvRelay(-1));
+        itemsEl.appendChild(autoBtn);
+        const directBtn = document.createElement('button');
+        directBtn.type = 'button';
+        directBtn.className = 'player-menu-item' + (tvSelectedRelay() === -2 ? ' is-active' : '');
+        directBtn.innerHTML = '<span>مستقیم (بدون رله)</span><span class="player-menu-sub">فقط اتصال مستقیم به سرور</span>';
+        directBtn.addEventListener('click', () => pickTvRelay(-2));
+        itemsEl.appendChild(directBtn);
+        ytRelays().forEach((_, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'player-menu-item' + (tvSelectedRelay() === i ? ' is-active' : '');
+          b.innerHTML = `<span>${escapeHtml(ytRelayLabel(i))}</span><span class="player-menu-sub">فقط از طریق این رله</span>`;
+          b.addEventListener('click', () => pickTvRelay(i));
+          itemsEl.appendChild(b);
+        });
+        state.playerMenuKind = kind;
+        menu.hidden = false;
+        showPlayerControls();
+        return;
+      }
       titleEl.textContent = 'انتخاب رلهٔ یوتیوب';
       const autoBtn = document.createElement('button');
       autoBtn.type = 'button';
@@ -5371,10 +5436,18 @@
      (their hosts are known to be filtered in Iran — 201 channels, e.g.
      Afghanistan International) start from the relay race instead:
      trying the direct URL first would only waste ~10s before the same
-     failure. */
+     failure.
+     A pinned TV relay (playerTvRelay >= 0, set from the «پخش با رله
+     اختصاصی» menu) plays ONLY through that relay — no direct attempt,
+     no race. -2 means direct only, no relay at all. */
   function attemptListFor(ch) {
     const relays = (typeof window !== 'undefined' && Array.isArray(window.NAVAR_HLS_RELAYS))
       ? window.NAVAR_HLS_RELAYS : [];
+    const pinned = Number(state.playerTvRelay);
+    if (Number.isInteger(pinned) && pinned >= 0 && pinned < relays.length) {
+      return [{ kind: 'relay', idx: pinned }];
+    }
+    if (pinned === -2) return [{ kind: 'direct' }];
     const attempts = [{ kind: 'direct' }];
     if (relays.length) attempts.push({ kind: 'relayRace' });
     if (ch && ch.vpn && attempts.length > 1) attempts.push(attempts.shift());
@@ -5429,7 +5502,11 @@
     const hasMulti = Array.isArray(channel.sources) && channel.sources.length > 1;
     document.getElementById('ctrl-source').hidden = !hasMulti;
     document.getElementById('ctrl-quality').hidden = true;
-    document.getElementById('ctrl-relay').hidden = true;
+    // The relay button is an option in TV mode too («پخش با رله اختصاصی»):
+    // auto by default, or one pinned relay for a channel that will not play direct.
+    const tvRelayBtn = document.getElementById('ctrl-relay');
+    tvRelayBtn.hidden = false;
+    tvRelayBtn.textContent = tvRelayBtnLabel();
     closePlayerMenu();
 
     updatePlayerFavBtn();
@@ -5879,8 +5956,8 @@
     });
 
     document.getElementById('ctrl-relay').addEventListener('click', () => {
-      if (state.playerMode !== 'yt' || !state.playerItem) return;
-      openPlayerMenu('relay');
+      if (!state.playerItem) return;
+      if (state.playerMode === 'yt' || state.playerMode === 'tv') openPlayerMenu('relay');
     });
 
     // YouTube player switch: relay HLS ⇄ YouTube's own player.
