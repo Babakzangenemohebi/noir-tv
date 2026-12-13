@@ -4016,7 +4016,60 @@
     'body=1024x720&font_size=Fdkcdosd54ds12sdiicdsj74212E&apname=Fj&user_name=&token=&langueg=fa';
   const DY_BASE = 'https://donya-api.top';
   const NM_BASE = 'https://mihan-cdn.com/api/';
-  const DL_LABELS = { filmju: 'فیلمجو', donya: 'دنیای سریال', nextmovie: 'نکست‌مووی' };
+  const DL_LABELS = { filmju: 'فیلمجو', donya: 'دنیای سریال', nextmovie: 'نکست‌مووی', ccloud: 'CCloud', film2movie: 'film2movie', film2media: 'Film2Media' };
+  /* Sources whose file hosts only answer Iranian networks (verified
+     2026-12-13: CCloud file hosts refuse non-Iran egress). Selecting
+     one shows the «turn your VPN off» popup once per session. */
+  const DL_IRAN_ONLY = { ccloud: true, film2movie: true, film2media: true };
+  let iranAck = false;
+  try { iranAck = sessionStorage.getItem('noir-iran-ack') === '1'; } catch (_) {}
+
+  /* «پخش از ایران» popup: shown BEFORE an Iran-only source plays, so
+     the reader can drop the VPN first instead of staring at a dead
+     player. D-pad friendly: focus lands on confirm, Escape/Back
+     cancels, focus returns to the button that opened it. */
+  function confirmIranPlay() {
+    if (iranAck) return Promise.resolve(true);
+    return new Promise((resolve) => {
+      const prevFocus = document.activeElement;
+      const overlay = document.createElement('div');
+      overlay.className = 'iran-popup-overlay';
+      overlay.innerHTML =
+        '<div class="iran-popup" role="dialog" aria-modal="true">' +
+        '<p class="iran-popup-text">این سورس فقط با اینترنت ایران پخش می‌شه. اگه فیلترشکنت روشنه، خاموشش کن و بعد ادامه بده.</p>' +
+        '<div class="iran-popup-actions">' +
+        '<button type="button" class="iran-popup-ok">خاموش کردم، پخش کن</button>' +
+        '<button type="button" class="iran-popup-cancel">انصراف</button>' +
+        '</div></div>';
+      document.body.appendChild(overlay);
+      const okBtn = overlay.querySelector('.iran-popup-ok');
+      const cancelBtn = overlay.querySelector('.iran-popup-cancel');
+      const done = (v) => {
+        overlay.remove();
+        document.removeEventListener('keydown', onKey, true);
+        if (v) {
+          iranAck = true;
+          try { sessionStorage.setItem('noir-iran-ack', '1'); } catch (_) {}
+        }
+        if (prevFocus && prevFocus.focus) prevFocus.focus();
+        resolve(v);
+      };
+      const onKey = (e) => {
+        if (e.key === 'Escape' || e.key === 'Backspace' || e.keyCode === 461 || e.keyCode === 10009) {
+          e.preventDefault(); e.stopPropagation(); done(false);
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          (document.activeElement === okBtn ? cancelBtn : okBtn).focus();
+        }
+      };
+      document.addEventListener('keydown', onKey, true);
+      okBtn.addEventListener('click', () => done(true));
+      cancelBtn.addEventListener('click', () => done(false));
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) done(false); });
+      okBtn.focus();
+    });
+  }
 
   /* Normalise a title for matching: lower-case, Persian/Arabic digits
      unified, everything but letters/digits dropped. «جان ویک ۴» is
@@ -4083,6 +4136,7 @@
   function dlFiles(sources, limit = 12) {
     return (Array.isArray(sources) ? sources : [])
       .filter((s) => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url))
+      .filter((s) => !/تیزر|تریلر|پشت صحنه/.test(String(s.quality || '')))
       .slice(0, limit)
       .map((s) => {
         const q = dlQuality(s.quality);
@@ -4690,6 +4744,163 @@
     return { key: 'nextmovie', ok: false, found: false };
   }
 
+  /* ---------------- CCloud (Iran-only files) ---------------- */
+
+  /* Catalogue search goes through the relays' /ccloud route — the
+     catalogue key is a Worker secret there, never in this static
+     site. The files themselves sit on Iran-only hosts, so playback
+     is direct from the reader's network (see confirmIranPlay). */
+  async function ccFetch(path) {
+    const relays = ytRelays();
+    const jobs = relays.map((_, i) => {
+      const origin = ytRelayOrigin(i);
+      if (!origin) return Promise.reject(new Error('no relay'));
+      return dlFetchJson(origin + path);
+    });
+    return Promise.any(jobs);
+  }
+
+  async function ccloudDl(ctx) {
+    for (const q of ctx.queries.slice(0, 3)) {
+      const j = await ccFetch('/ccloud/search?q=' + encodeURIComponent(q)).catch(() => null);
+      const hits = Array.isArray(j?.posters) ? j.posters : [];
+      if (!hits.length) continue;
+      const picked = dlPickGroup(hits, ctx);
+      if (!picked) continue;
+      const match = {
+        title: String(picked.best.title || '').slice(0, 120),
+        year: Number(picked.best.year) || 0,
+        imdb: Number(picked.best.imdb) || 0,
+      };
+      if (ctx.type === 'tv') {
+        const lists = await Promise.all(
+          picked.group.map((h) => ccFetch('/ccloud/seasons?id=' + (Number(h.id) || 0)).catch(() => []))
+        );
+        const seasons = dlTagSeasons(
+          dlMergeSeasons([
+            lists.flatMap((list) =>
+              (Array.isArray(list) ? list : [list]).map((season) => ({
+                title: season?.title || '',
+                episodes: (season?.episodes || []).map((e) => ({
+                  title: e?.title || '',
+                  time: e?.duration || '',
+                  files: dlFiles(e?.sources, 6),
+                })),
+              }))
+            ),
+          ]),
+          'ccloud'
+        );
+        return { key: 'ccloud', ok: true, found: seasons.length > 0, match, files: [], seasons };
+      }
+      const files = [];
+      const seen = new Set();
+      for (const h of picked.group) {
+        for (const f of dlFiles(h.sources, 12)) {
+          if (seen.has(f.url)) continue;
+          seen.add(f.url);
+          files.push(f);
+        }
+      }
+      return { key: 'ccloud', ok: true, found: files.length > 0, match, files: dlTagFiles(files, 'ccloud'), seasons: [] };
+    }
+    return { key: 'ccloud', ok: false, found: false };
+  }
+
+  /* ---------------- film2movie / Film2Media (Iran-only files) ---------------- */
+
+  /* Both are WordPress sites whose REST search reflects CORS, so the
+     reader's own browser (Iranian network, VPN off) asks them
+     directly — our relays are non-Iran and their file hosts
+     (upera.tv / abrtech.top) refuse non-Iran egress, verified
+     2026-12-13. Post titles carry the Latin title + year
+     («دانلود فیلم Inception 2010 …»), which is what the matcher
+     guards on. film2movie keeps its mp4 links in the post body;
+     Film2Media's mkv links live only in the rendered page, parsed
+     from hrefs (SxxExx in filenames builds the season tree). */
+  const WP_SOURCES = {
+    film2movie: { base: 'https://www.film2movie.asia', pageParse: false },
+    film2media: { base: 'https://www.myf2m.com', pageParse: true },
+  };
+
+  function wpHitTitle(raw) {
+    const t = String(raw || '');
+    const latin = t.match(/[A-Za-z][A-Za-z0-9 :&'.,!\-]{1,80}/g) || [];
+    const year = (t.match(/(19|20)\d{2}/) || [])[0] || '';
+    const name = (latin.sort((a, b) => b.length - a.length)[0] || '').replace(/\s+(19|20)\d{2}.*$/, '').trim();
+    return { title: name, year: Number(year) || 0, type: /سریال/.test(t) ? 'serie' : 'movie' };
+  }
+
+  function wpFilesFromHtml(html, source) {
+    const files = [];
+    const seen = new Set();
+    const re = /href="(https?:\/\/[^"]+\.(?:mkv|mp4)(?:\?[^"]*)?)"/gi;
+    let m;
+    while ((m = re.exec(html)) && files.length < 400) {
+      const url = m[1].replace(/&amp;/g, '&');
+      if (seen.has(url) || /\.mka/i.test(url)) continue;
+      seen.add(url);
+      const before = html.slice(Math.max(0, m.index - 600), m.index);
+      const dubbed = /dubbed|\/DUB\//i.test(url) || /دوبله/.test(before.slice(-200));
+      const subbed = /farsi\.sub|softsub|\/SUB\//i.test(url) || /زیرنویس چسبیده|هاردساب/.test(before.slice(-200));
+      const q = (url.match(/(2160|1080|720|480|360)p/i) || url.match(/-(2160|1080|720|480|360)\.mp4/i) || [])[1] || '';
+      files.push({ q, dubbed, subbed, kind: dlKind(url), url, source });
+    }
+    return files;
+  }
+
+  function wpSeasons(files) {
+    const bySeason = new Map();
+    for (const f of files) {
+      const m = /[sS](\d{1,2})[eE](\d{1,3})/.exec(f.url);
+      if (!m) continue;
+      const sName = `فصل ${Number(m[1])}`;
+      const season = bySeason.get(sName) || new Map();
+      const ep = season.get(String(Number(m[2]))) || { title: String(Number(m[2])), time: '', files: [] };
+      ep.files.push(f);
+      season.set(String(Number(m[2])), ep);
+      bySeason.set(sName, season);
+    }
+    return [...bySeason.entries()].map(([title, eps]) => ({
+      title,
+      episodes: [...eps.values()].sort((a, b) => Number(a.title) - Number(b.title)),
+    }));
+  }
+
+  async function wpDl(key, ctx) {
+    const cfg = WP_SOURCES[key];
+    for (const q of ctx.queries.slice(0, 2)) {
+      const hits = await dlFetchJson(
+        `${cfg.base}/wp-json/wp/v2/search?search=${encodeURIComponent(q)}&per_page=10`
+      ).catch(() => null);
+      if (!Array.isArray(hits) || !hits.length) continue;
+      const mapped = hits.map((h) => ({ ...wpHitTitle(h.title), id: h.id, url: h.url }));
+      const picked = dlPickGroup(mapped, ctx);
+      if (!picked) continue;
+      let html = '';
+      if (cfg.pageParse) {
+        const res = await fetch(picked.best.url, { headers: { Accept: 'text/html' } }).catch(() => null);
+        if (!res || !res.ok) continue;
+        html = await res.text();
+      } else {
+        const post = await dlFetchJson(
+          `${cfg.base}/wp-json/wp/v2/posts/${picked.best.id}?_fields=content`
+        ).catch(() => null);
+        html = post?.content?.rendered || '';
+      }
+      if (!html) continue;
+      const files = wpFilesFromHtml(html, key);
+      const match = { title: picked.best.title, year: picked.best.year, imdb: 0 };
+      if (ctx.type === 'tv') {
+        const seasons = dlMergeSeasons([wpSeasons(files)]);
+        return { key, ok: true, found: seasons.length > 0, match, files: [], seasons };
+      }
+      const movieFiles = files.filter((f) => !/[sS]\d{1,2}[eE]\d{1,3}/.test(f.url)).slice(0, 12);
+      return { key, ok: true, found: movieFiles.length > 0, match, files: movieFiles, seasons: [] };
+    }
+    return { key, ok: false, found: false };
+  }
+
   /* ---------------- Direct playback sources ---------------- */
 
   /* The playable direct files for the current movie, or for the
@@ -4768,7 +4979,8 @@
         k.textContent = f.kind;
         b.appendChild(k);
       }
-      b.addEventListener('click', () => {
+      b.addEventListener('click', async () => {
+        if (DL_IRAN_ONLY[f.source] && !(await confirmIranPlay())) return;
         state.detailSource = 'direct';
         state.directFile = f;
         mountDetailEmbed();
@@ -4831,6 +5043,9 @@
       dlWithDeadline(filmjuDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
       dlWithDeadline(donyaDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
       dlWithDeadline(nextmovieDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
+      dlWithDeadline(ccloudDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
+      dlWithDeadline(wpDl('film2movie', ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
+      dlWithDeadline(wpDl('film2media', ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
     ]);
     if (!stillCurrent()) return;
     if (dlCache.size > 200) dlCache.clear();

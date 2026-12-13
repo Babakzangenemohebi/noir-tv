@@ -2492,3 +2492,13 @@ a {
     gap: 12px;
   }
 }
+
+/* «پخش از ایران» popup — before an Iran-only source plays */
+.iran-popup-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+.iran-popup{max-width:min(520px,90vw);padding:28px;border-radius:18px;background:rgba(24,24,32,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.6);text-align:center}
+.iran-popup-text{font-size:19px;line-height:1.9;color:#f5f1e6;margin:0 0 22px}
+.iran-popup-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.iran-popup-ok,.iran-popup-cancel{font:inherit;font-size:17px;font-weight:700;padding:12px 26px;border-radius:12px;border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.iran-popup-ok{background:#d4af37;color:#17130a;border-color:#d4af37}
+.iran-popup-cancel{background:transparent;color:#f5f1e6}
+.iran-popup-ok:focus,.iran-popup-cancel:focus{outline:3px solid #fff;outline-offset:2px;transform:scale(1.04)}
