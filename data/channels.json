@@ -3284,15 +3284,23 @@
   },
   {
    "id": "fa:247",
-   "name": "Red bull TV",
-   "nameEn": "رد بول تی وی",
+   "name": "Red Bull TV",
+   "nameEn": "Red Bull TV",
    "logo": "data/logos/fa_247.png",
    "cats": [
     "sports"
    ],
    "sources": [
     {
-     "title": "سرور 1",
+     "title": "سرور اصلی",
+     "url": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8"
+    },
+    {
+     "title": "سرور دوم",
+     "url": "https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8"
+    },
+    {
+     "title": "سرور سوم",
      "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"
     }
    ],
@@ -19587,7 +19595,7 @@
   },
   {
    "id": "world:redbull",
-   "name": "رد بول تی‌وی",
+   "name": "Red Bull TV",
    "nameEn": "Red Bull TV",
    "logo": "data/logos/world_redbull.png",
    "cats": [
@@ -19596,12 +19604,16 @@
    ],
    "sources": [
     {
-     "title": "سرور ۱",
-     "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"
+     "title": "سرور اصلی",
+     "url": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8"
     },
     {
-     "title": "user",
-     "url": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8"
+     "title": "سرور دوم",
+     "url": "https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8"
+    },
+    {
+     "title": "سرور سوم",
+     "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"
     }
    ],
    "vpn": false,

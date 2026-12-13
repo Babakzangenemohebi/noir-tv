@@ -1,0 +1,1 @@
+{"breakpoint":{"desktop":{"$type":"dimension","$value":"1440px"},"laptop":{"$type":"dimension","$value":"1024px"},"phone":{"$type":"dimension","$value":"320px"},"tablet":{"$type":"dimension","$value":"768px"},"tv":{"$type":"dimension","$value":"1920px"}}}
