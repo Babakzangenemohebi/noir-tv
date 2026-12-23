@@ -3938,6 +3938,7 @@
     clearDetailEmbed();
     state.directFiles = [];
     state.directSeasons = [];
+    state.directExternals = [];
     state.directFile = null;
     renderDirectSources();
     updateDetailSourceUI();
@@ -4016,11 +4017,11 @@
     'body=1024x720&font_size=Fdkcdosd54ds12sdiicdsj74212E&apname=Fj&user_name=&token=&langueg=fa';
   const DY_BASE = 'https://donya-api.top';
   const NM_BASE = 'https://mihan-cdn.com/api/';
-  const DL_LABELS = { filmju: 'فیلمجو', donya: 'دنیای سریال', nextmovie: 'نکست‌مووی', ccloud: 'CCloud', film2movie: 'film2movie', film2media: 'Film2Media' };
+  const DL_LABELS = { filmju: 'فیلمجو', donya: 'دنیای سریال', nextmovie: 'نکست‌مووی', ccloud: 'CCloud', film2movie: 'film2movie', film2media: 'Film2Media', filmdoon: 'فیلم‌دون', kiwi: 'کیوی' };
   /* Sources whose file hosts only answer Iranian networks (verified
      2026-12-13: CCloud file hosts refuse non-Iran egress). Selecting
      one shows the «turn your VPN off» popup once per session. */
-  const DL_IRAN_ONLY = { ccloud: true, film2movie: true, film2media: true };
+  const DL_IRAN_ONLY = { ccloud: true, film2movie: true, film2media: true, filmdoon: true, kiwi: true };
   let iranAck = false;
   try { iranAck = sessionStorage.getItem('noir-iran-ack') === '1'; } catch (_) {}
 
@@ -4901,6 +4902,70 @@
     return { key, ok: false, found: false };
   }
 
+  /* ---------------- FilmDoon + Kiwi (deep links, Iran-only files) ----------------
+
+     Added 2 Dey 1405. Their file hosts refuse non-Iran egress
+     (verified: cdnzo / karyaabi / cdn123 hang or 522 from the server
+     and the relay), so no file is played from here. FilmDoon's
+     public search answers through a relay's /hls byte proxy (the
+     site sends no CORS headers) and its cards carry the bot's
+     numeric id, so a verified title deep-links to /t/<id> with the
+     membership/VPN note on the button. Kiwi has no public site/API,
+     only @kiwiappsbot, so it is a bot-search button, never a
+     claimed match. */
+  function filmdoonHitsFromHtml(html) {
+    const hits = [];
+    const re = /<a class="pcard" href="\/t\/(\d+)(?:\?[^"]*)?">[\s\S]*?<span class="pc-title">([^<]+)<\/span>\s*<span class="pc-meta">([^<]*)<\/span>/g;
+    let m;
+    while ((m = re.exec(String(html || ''))) && hits.length < 24) {
+      hits.push({
+        id: m[1],
+        title: m[2].replace(/&amp;/g, '&').trim(),
+        year: Number((m[3].match(/(19|20)\d{2}/) || [])[0]) || 0,
+      });
+    }
+    return hits;
+  }
+
+  async function filmdoonDl(ctx) {
+    for (const q of ctx.queries.slice(0, 2)) {
+      const query = ctx.year ? `${q} ${ctx.year}` : q;
+      const target = 'https://filmdoon.net/search?q=' + encodeURIComponent(query);
+      const jobs = ytRelays().map((_, i) => {
+        const origin = ytRelayOrigin(i);
+        if (!origin) return Promise.reject(new Error('no relay'));
+        return fetch(origin + '/hls?url=' + encodeURIComponent(target), {
+          signal: AbortSignal.timeout(20000),
+        }).then(async (res) => {
+          if (!res.ok) throw new Error('relay HTTP ' + res.status);
+          return res.text();
+        });
+      });
+      const html = await Promise.any(jobs).catch(() => '');
+      if (!html) continue;
+      const hits = filmdoonHitsFromHtml(html);
+      const names = [dlNorm(ctx.titleEn), dlNorm(ctx.title), dlNorm(ctx.titleFa)].filter(Boolean);
+      const hit = hits.find(
+        (h) => names.includes(dlNorm(h.title)) && (!ctx.year || !h.year || Math.abs(h.year - ctx.year) <= 1)
+      );
+      if (!hit) continue;
+      return {
+        key: 'filmdoon',
+        ok: true,
+        found: true,
+        files: [],
+        seasons: [],
+        external: {
+          key: 'filmdoon',
+          label: 'فیلم‌دون',
+          url: `https://filmdoon.net/t/${hit.id}`,
+          note: 'نیاز به ورود تلگرام و عضویت کانال',
+        },
+      };
+    }
+    return { key: 'filmdoon', ok: false, found: false, files: [], seasons: [] };
+  }
+
   /* ---------------- Direct playback sources ---------------- */
 
   /* The playable direct files for the current movie, or for the
@@ -4945,7 +5010,8 @@
     if (!wrap) return;
     wrap.querySelectorAll('.direct-src-btn').forEach((b) => b.remove());
     const files = currentDirectFiles();
-    if (!files.length) {
+    const externals = state.directExternals || [];
+    if (!files.length && !externals.length) {
       if (state.detailSource === 'direct') {
         state.detailSource = 'framex';
         state.directFile = null;
@@ -4987,6 +5053,27 @@
       });
       wrap.appendChild(b);
     }
+    for (const x of externals) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'source-btn direct-src-btn direct-ext-btn';
+      b.dataset.url = x.url;
+      b.title = x.note || '';
+      const label = document.createElement('span');
+      label.textContent = x.label;
+      b.appendChild(label);
+      if (x.note) {
+        const badge = document.createElement('span');
+        badge.className = 'ds-badge ds-subbed';
+        badge.textContent = x.note;
+        b.appendChild(badge);
+      }
+      b.addEventListener('click', async () => {
+        if (!(await confirmIranPlay())) return;
+        window.open(x.url, '_blank', 'noopener');
+      });
+      wrap.appendChild(b);
+    }
     updateDetailSourceUI();
   }
 
@@ -5008,6 +5095,15 @@
       state.directFiles = files;
       state.directSeasons = [];
     }
+    state.directExternals = [
+      ...results.filter((r) => r && r.external).map((r) => r.external),
+      {
+        key: 'kiwi',
+        label: 'کیوی',
+        url: 'https://t.me/kiwiappsbot',
+        note: 'جست‌وجو در ربات؛ عنوان انگلیسی را بفرستید',
+      },
+    ];
     renderDirectSources();
   }
 
@@ -5027,6 +5123,7 @@
     if (!queries.length) {
       state.directFiles = [];
       state.directSeasons = [];
+      state.directExternals = [];
       renderDirectSources();
       return;
     }
@@ -5046,6 +5143,7 @@
       dlWithDeadline(ccloudDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
       dlWithDeadline(wpDl('film2movie', ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
       dlWithDeadline(wpDl('film2media', ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
+      dlWithDeadline(filmdoonDl(ctx), DL_SOURCE_TIMEOUT_MS).catch(() => null),
     ]);
     if (!stillCurrent()) return;
     if (dlCache.size > 200) dlCache.clear();
